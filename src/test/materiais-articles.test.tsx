@@ -289,11 +289,24 @@ describe("Melhor site de questões ENEM", () => {
         expect(header).toHaveAttribute("scope", "col");
       }
     }
-    const images = [...container.querySelectorAll("img")].filter(
-      (image) => image.getAttribute("src") !== "/mascote-capivara.webp",
+    const images = [...container.querySelectorAll("img")];
+    const screenshots = images.filter((image) =>
+      (image.getAttribute("src") ?? "").startsWith("/materiais/melhor-site-questoes-enem/print-"),
     );
-    expect(images).toHaveLength(4);
+    // Decorative chrome may use alt="". Article prints still need a non-empty alt.
     for (const image of images) {
+      if (screenshots.includes(image)) continue;
+      expect(image.getAttribute("alt")).toBe("");
+      const namedByParent = image.closest("a")?.getAttribute("aria-label")?.trim();
+      expect(image.getAttribute("aria-hidden") === "true" || Boolean(namedByParent)).toBe(true);
+    }
+    expect(screenshots.map((image) => image.getAttribute("src"))).toEqual([
+      "/materiais/melhor-site-questoes-enem/print-1.webp",
+      "/materiais/melhor-site-questoes-enem/print-2.webp",
+      "/materiais/melhor-site-questoes-enem/print-3.webp",
+      "/materiais/melhor-site-questoes-enem/print-4.webp",
+    ]);
+    for (const image of screenshots) {
       expect(image.getAttribute("alt")?.trim()).toBeTruthy();
       expect(image.getAttribute("width")).toBe("585");
       expect(image.getAttribute("height")).toBe("1266");
