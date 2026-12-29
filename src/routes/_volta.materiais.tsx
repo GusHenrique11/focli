@@ -130,7 +130,7 @@ function StudyLibrary() {
         <h2 id="guias-da-focli" className="font-display text-2xl font-semibold tracking-[-0.03em]">
           Guias da Focli
         </h2>
-        <ul className="grid gap-3 lg:grid-cols-3">
+        <ul className="grid gap-3 md:grid-cols-2">
           {MATERIAIS_ARTICLES.map((article) => (
             <li key={article.slug}>
               <Link
@@ -171,8 +171,12 @@ function StudyLibrary() {
         </div>
       </section>
 
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-3">
-        <div role="group" aria-label="Exibição dos materiais" className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-3 pb-1">
+        <div
+          role="group"
+          aria-label="Exibição dos materiais"
+          className="inline-flex flex-wrap gap-1 rounded-full bg-[var(--apple-fill)] p-1"
+        >
           <button
             type="button"
             className="enem-filter-pill"
@@ -273,7 +277,7 @@ function StudyLibrary() {
           </p>
         </div>
         {materials.length ? (
-          <ul className="grid gap-3 lg:grid-cols-2">
+          <ul className="grid gap-3 md:grid-cols-2">
             {materials.map((item) => {
               const practice = practiceByUrl.get(item.url);
               return (
@@ -374,7 +378,7 @@ function StudyLibrary() {
         >
           <Lightbulb size={22} aria-hidden /> Dicas de estudo
         </h2>
-        <ul className="grid gap-3 lg:grid-cols-2">
+        <ul className="grid gap-3 md:grid-cols-2">
           {tips.map((tip) => (
             <li key={tip.area} className="enem-card space-y-2 p-4 sm:p-5">
               <p className="enem-kicker">{tip.area}</p>

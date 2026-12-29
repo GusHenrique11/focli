@@ -64,13 +64,12 @@ describe("SiteHeader", () => {
     expect(screen.queryByRole("link", { name: /comunidade/i })).not.toBeInTheDocument();
   });
 
-  it("marca o item ativo com sublinhado e aria-current", () => {
+  it("marca o item ativo com pílula Apple e aria-current", () => {
     harness.pathname = "/materiais/caderno-de-erros-enem";
     render(<SiteHeader />);
     const active = screen.getByRole("link", { name: "Materiais" });
     expect(active).toHaveAttribute("aria-current", "page");
-    expect(active.className).toMatch(/underline/);
-    expect(active.className).toMatch(/1F4ED8/);
+    expect(active.className).toMatch(/apple-blue-text/);
     expect(screen.getByRole("link", { name: "Hoje" })).not.toHaveAttribute("aria-current");
   });
 
@@ -137,7 +136,7 @@ describe("AppSubNav", () => {
     expect(screen.getByRole("link", { name: "Mascote" })).toHaveAttribute("href", "/mascote");
     const active = screen.getByRole("link", { name: "Caderno de Erros" });
     expect(active).toHaveAttribute("aria-current", "page");
-    expect(active.className).toMatch(/underline/);
+    expect(active.className).toMatch(/apple-blue-tint/);
     expect(screen.queryByRole("link", { name: /simulados/i })).not.toBeInTheDocument();
     expect(screen.queryByRole("link", { name: /comunidade/i })).not.toBeInTheDocument();
     expect(screen.queryByRole("link", { name: /conta/i })).not.toBeInTheDocument();

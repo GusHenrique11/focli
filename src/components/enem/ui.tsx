@@ -3,7 +3,7 @@ import type { OptionReasons } from "@/lib/enem/option-feedback.server";
 import { Link } from "@tanstack/react-router";
 import { trackEvent } from "@/lib/analytics";
 import { usePractice } from "./PracticeContext";
-import { Check, NotebookPen, X } from "lucide-react";
+import { Check, NotebookPen, Search, X } from "lucide-react";
 import { useEffect, useRef, type ReactNode } from "react";
 import { useEnemQuestionsByIds } from "@/lib/enem/use-enem-catalog";
 import {
@@ -35,9 +35,9 @@ export function EnemHeading({
   description?: string;
 }) {
   return (
-    <header className="max-w-3xl space-y-2.5">
+    <header className="max-w-3xl space-y-2">
       <p className="enem-kicker">{label}</p>
-      <h1 className="font-display text-3xl font-extrabold leading-[1.12] tracking-[-0.045em] sm:text-[42px]">
+      <h1 className="font-display text-[clamp(1.75rem,3.8vw,2.55rem)] font-semibold leading-[1.1] tracking-[-0.032em] text-balance">
         {title}
       </h1>
       {description && <p className="leading-relaxed text-muted-foreground">{description}</p>}
@@ -47,7 +47,7 @@ export function EnemHeading({
 
 export function Chip({ children }: { children: ReactNode }) {
   return (
-    <span className="enem-chip inline-flex w-fit items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-semibold">
+    <span className="enem-chip inline-flex w-fit items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold">
       {children}
     </span>
   );
@@ -56,12 +56,14 @@ export function Chip({ children }: { children: ReactNode }) {
 export function PlusStudyCard({ notebookLink = true }: { notebookLink?: boolean }) {
   return (
     <aside className="enem-card-highlight p-5 sm:p-6">
-      <div className="flex items-start justify-between gap-3">
+      <div className="flex items-center justify-between gap-3">
         <h2 className="font-display text-lg font-semibold">Caderno de Erros — Focli Plus</h2>
         <span
-          className="mt-1 h-0.5 w-10 shrink-0 rounded-full bg-[var(--enem-highlight-border)]"
+          className="shrink-0 rounded-full bg-[var(--apple-indigo-tint)] px-2.5 py-0.5 text-[0.6875rem] font-semibold text-[var(--apple-indigo-text)]"
           aria-hidden
-        />
+        >
+          Plus
+        </span>
       </div>
       <p className="mt-3 text-sm leading-relaxed">
         Caderno de Erros no Focli Plus • R$ 19,90/mês, R$ 49,90 trimestral ou R$ 149,90 anual (Pix,
@@ -221,11 +223,22 @@ export function Solution({
       className="enem-card space-y-3 p-5 sm:p-6"
       aria-label={reasons || explanation?.length ? "Explicação da questão" : "Gabarito da questão"}
     >
-      <Chip>
-        {selected === answerIndex ? <Check size={14} aria-hidden /> : <X size={14} aria-hidden />}
+      <span
+        className={
+          "inline-flex w-fit items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold " +
+          (selected === answerIndex
+            ? "bg-[var(--apple-green-tint)] text-[var(--apple-green)]"
+            : "bg-[var(--apple-red-tint)] text-[var(--apple-red)]")
+        }
+      >
+        {selected === answerIndex ? (
+          <Check size={14} strokeWidth={2.25} aria-hidden />
+        ) : (
+          <X size={14} strokeWidth={2.25} aria-hidden />
+        )}
         {selected === answerIndex ? "Resposta correta" : "Resposta incorreta"}
-      </Chip>
-      <h2 className="font-display text-xl font-extrabold">
+      </span>
+      <h2 className="font-display text-xl font-semibold tracking-[-0.02em]">
         Gabarito {String.fromCharCode(65 + answerIndex)}
         {question.prompt && " · " + question.options[answerIndex]}
       </h2>
@@ -345,18 +358,26 @@ export function FilterBar({
 
   return (
     <div className="enem-card space-y-4 p-4 sm:p-6">
-      <label className="grid gap-1.5 text-sm font-bold text-muted-foreground">
+      <label className="grid gap-1.5 text-sm font-semibold text-muted-foreground">
         Buscar questão
-        <input
-          type="search"
-          value={filters.query}
-          onChange={(event) => setFilters({ ...filters, query: event.target.value })}
-          className="enem-input w-full"
-          placeholder="Assunto ou palavra-chave"
-        />
+        <span className="relative block">
+          <Search
+            size={16}
+            strokeWidth={1.75}
+            aria-hidden
+            className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-[var(--apple-label-tertiary)]"
+          />
+          <input
+            type="search"
+            value={filters.query}
+            onChange={(event) => setFilters({ ...filters, query: event.target.value })}
+            className="enem-input enem-input-with-icon w-full"
+            placeholder="Assunto ou palavra-chave"
+          />
+        </span>
       </label>
-      <div className="grid grid-cols-2 gap-3 lg:flex lg:flex-wrap">
-        <label className="enem-filter col-span-2 min-[420px]:col-span-1">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3 lg:flex lg:flex-wrap">
+        <label className="enem-filter sm:min-w-[10rem] lg:flex-1">
           Área
           <select
             value={filters.area}
@@ -368,7 +389,7 @@ export function FilterBar({
             ))}
           </select>
         </label>
-        <label className="enem-filter col-span-2 min-[420px]:col-span-1">
+        <label className="enem-filter sm:min-w-[10rem] lg:flex-1">
           Matéria
           <select
             value={filters.subject}
@@ -380,7 +401,7 @@ export function FilterBar({
             ))}
           </select>
         </label>
-        <label className="enem-filter">
+        <label className="enem-filter sm:min-w-[8rem] lg:w-36">
           Ano
           <select
             value={filters.year}

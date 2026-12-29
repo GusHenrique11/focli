@@ -1,5 +1,17 @@
 import { createFileRoute, Link, Outlet, useLocation, useNavigate } from "@tanstack/react-router";
-import { BookOpen, Home, ListChecks, MoreHorizontal } from "lucide-react";
+import {
+  BarChart3,
+  BookMarked,
+  BookOpen,
+  CalendarRange,
+  Compass,
+  Crown,
+  Home,
+  ListChecks,
+  MoreHorizontal,
+  Sparkles,
+  Trophy,
+} from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { PracticeProvider } from "@/components/enem/PracticeContext";
 import { AppSubNav } from "@/components/site/AppSubNav";
@@ -16,17 +28,24 @@ const PRIMARY = [
   { to: "/hoje", label: "Hoje", short: "Hoje", icon: Home },
   { to: "/questoes", label: "Questões", short: "Questões", icon: ListChecks },
   { to: "/caderno-de-erros", label: "Caderno de Erros", short: "Erros", icon: BookOpen },
-  { to: "/progresso-enem", label: "Progresso" },
+  { to: "/progresso-enem", label: "Progresso", icon: BarChart3 },
 ] as const;
 
 const SUPPORT = [
-  { to: "/materiais", label: "Materiais" },
-  { to: "/plano-de-estudos-enem", label: "Plano de estudos" },
-  { to: "/premium", label: "Upgrade / Plus" },
+  { to: "/materiais", label: "Materiais", icon: BookMarked },
+  { to: "/plano-de-estudos-enem", label: "Plano de estudos", icon: CalendarRange },
+  { to: "/arena", label: "Arena", icon: Trophy },
+  { to: "/jornadas", label: "Jornadas", icon: Compass },
+  { to: "/mascote", label: "Mascote", icon: Sparkles },
+  { to: "/premium", label: "Upgrade / Plus", icon: Crown },
 ] as const;
 
 const MOBILE_PRIMARY = PRIMARY.filter((item) => item.to !== "/progresso-enem");
-const MOBILE_MORE = [PRIMARY.find((item) => item.to === "/progresso-enem")!, ...SUPPORT];
+const MOBILE_MORE = [
+  { to: "/progresso-enem", label: "Progresso", icon: BarChart3 },
+  ...SUPPORT,
+] as const;
+
 const GATED_PATHS = new Set<string>([
   ...PRIMARY.map((item) => item.to),
   "/arena",
@@ -36,8 +55,9 @@ const GATED_PATHS = new Set<string>([
   "/mascote",
 ]);
 const ALLOWED_DIRECT_ORIGINS = ["ig_bio"] as const;
-const ACTIVE_LINK = {
-  className: "bg-(--enem-soft) font-bold !text-(--enem-ink)",
+
+const ACTIVE_TAB = {
+  className: "bg-[var(--apple-blue-tint)] font-semibold !text-[var(--apple-blue-text)]",
   "aria-current": "page" as const,
 };
 
@@ -82,6 +102,10 @@ function AppShell() {
   const moreActive = MOBILE_MORE.some(({ to }) => to === pathname);
 
   useEffect(() => {
+    setMoreOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
     if (mode !== "none" || !privatePage || dataError) return;
     if (directMission) {
       startGuest({ origin: directOrigin });
@@ -102,7 +126,7 @@ function AppShell() {
         className="enem-shell grid min-h-dvh place-items-center p-5"
       >
         {dataError ? (
-          <div role="alert" className="enem-card max-w-md p-5 text-center">
+          <div role="alert" className="enem-card max-w-md p-6 text-center">
             <p className="text-sm text-muted-foreground">{dataError}</p>
             <button
               type="button"
@@ -130,12 +154,20 @@ function AppShell() {
   return (
     <div className="enem-shell min-h-dvh">
       <SiteHeader />
-      <AppSubNav />
-      <div className="min-w-0 pb-[calc(6rem+env(safe-area-inset-bottom))] md:pb-0">
+
+      {/* Adaptive 3-Device Shell:
+          - iPhone (< md): Full-bleed inset grouped content + iOS 26 floating Liquid Glass bottom tab bar
+          - iPad (md..lg): Floating iPadOS Liquid Glass pill sub-nav + spacious 2-column content canvas
+          - Mac (>= lg): Translucent macOS Source List sidebar + wide split content workspace */}
+      <div className="mx-auto max-w-[1440px] pb-[calc(6.5rem+env(safe-area-inset-bottom))] md:px-6 md:pb-10 md:pt-5 lg:grid lg:grid-cols-[248px_minmax(0,1fr)] lg:items-start lg:gap-7 lg:px-8 lg:py-7">
+        <div className="hidden md:mb-6 md:flex md:justify-center lg:sticky lg:top-[5.25rem] lg:mb-0 lg:block">
+          <AppSubNav />
+        </div>
+
         <main
           id="conteudo-principal"
           tabIndex={-1}
-          className="mx-auto max-w-[1320px] px-4 py-6 sm:px-6 md:px-8 md:py-10 lg:px-12 xl:px-16"
+          className="min-w-0 px-4 py-5 sm:px-6 md:px-0 md:py-0"
         >
           {privatePage && dataError && (
             <div role="alert" className="enem-card mb-5 p-4 text-sm text-muted-foreground">
@@ -161,9 +193,17 @@ function AppShell() {
         </main>
       </div>
 
+      {/* iOS 26 Floating Liquid Glass Capsule Tab Bar & More Sheet */}
+      {moreOpen && (
+        <div
+          className="fixed inset-0 z-20 bg-black/20 backdrop-blur-[2px] md:hidden"
+          aria-hidden
+          onClick={() => setMoreOpen(false)}
+        />
+      )}
       <nav
         aria-label="Navegação principal"
-        className="fixed inset-x-0 bottom-0 z-20 border-t border-border bg-card pb-[env(safe-area-inset-bottom)] md:hidden"
+        className="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-30 mx-auto max-w-md md:hidden"
         onKeyDown={(event) => {
           if (event.key === "Escape" && moreOpen) {
             setMoreOpen(false);
@@ -171,16 +211,44 @@ function AppShell() {
           }
         }}
       >
-        <div className="grid grid-cols-4 gap-1 px-2 py-1.5">
+        <div
+          id="mobile-more-pages"
+          hidden={!moreOpen}
+          className="apple-glass-sheet absolute inset-x-0 bottom-[calc(100%+0.625rem)] max-h-[58dvh] overflow-y-auto rounded-[24px] p-3"
+        >
+          <p className="px-2 pb-2 text-[0.6875rem] font-semibold uppercase tracking-[0.08em] text-[var(--apple-label-tertiary)]">
+            Mais no Focli
+          </p>
+          <div className="grid grid-cols-2 gap-2">
+            {MOBILE_MORE.map(({ to, label, icon: Icon }) => (
+              <Link
+                key={to}
+                to={to}
+                onClick={(event) => {
+                  setMoreOpen(false);
+                  if (event.detail === 0) moreButton.current?.focus();
+                }}
+                className="flex min-h-11 min-w-0 items-center gap-2 rounded-2xl bg-[var(--apple-fill)] px-3 py-2 text-xs font-semibold text-foreground transition-colors hover:bg-[var(--apple-fill-secondary)]"
+                activeProps={ACTIVE_TAB}
+              >
+                <Icon size={16} strokeWidth={1.75} className="shrink-0" aria-hidden />
+                <span className="truncate">{label}</span>
+              </Link>
+            ))}
+          </div>
+        </div>
+
+        <div className="apple-glass-pill grid grid-cols-4 gap-1 rounded-[28px] p-1.5">
           {MOBILE_PRIMARY.map(({ to, short, icon: Icon }) => (
             <Link
               key={to}
               to={to}
               onClick={() => setMoreOpen(false)}
-              className="flex min-h-12 min-w-0 flex-col items-center justify-center gap-1 rounded-lg px-0.5 text-[0.65rem] text-muted-foreground"
-              activeProps={ACTIVE_LINK}
+              className="flex min-h-12 min-w-0 flex-col items-center justify-center gap-0.5 rounded-[22px] px-1 text-[0.6875rem] font-medium text-muted-foreground transition-all active:scale-95"
+              activeProps={ACTIVE_TAB}
             >
-              <Icon className="size-5 shrink-0" strokeWidth={1.6} aria-hidden /> {short}
+              <Icon className="size-5 shrink-0" strokeWidth={1.75} aria-hidden />
+              <span className="truncate">{short}</span>
             </Link>
           ))}
           <button
@@ -190,34 +258,15 @@ function AppShell() {
             aria-controls="mobile-more-pages"
             onClick={() => setMoreOpen((open) => !open)}
             className={
-              "flex min-h-12 flex-col items-center justify-center gap-1 rounded-lg text-[0.65rem] aria-expanded:bg-muted " +
-              (moreOpen || moreActive ? "font-bold text-foreground" : "text-muted-foreground")
+              "flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-[22px] px-1 text-[0.6875rem] transition-all active:scale-95 " +
+              (moreOpen || moreActive
+                ? "bg-[var(--apple-blue-tint)] font-semibold text-[var(--apple-blue-text)]"
+                : "font-medium text-muted-foreground")
             }
           >
-            <MoreHorizontal className="size-5" strokeWidth={1.6} aria-hidden /> Mais
+            <MoreHorizontal className="size-5" strokeWidth={1.75} aria-hidden />
+            <span>Mais</span>
           </button>
-        </div>
-        <div
-          id="mobile-more-pages"
-          hidden={!moreOpen}
-          className="absolute inset-x-0 bottom-full max-h-[55dvh] overflow-y-auto border-t border-border bg-card p-3"
-        >
-          <div className="grid grid-cols-2 gap-2">
-            {MOBILE_MORE.map(({ to, label }) => (
-              <Link
-                key={to}
-                to={to}
-                onClick={(event) => {
-                  setMoreOpen(false);
-                  if (event.detail === 0) moreButton.current?.focus();
-                }}
-                className="flex min-h-11 min-w-0 items-center gap-2 rounded-lg border border-border px-2.5 py-1.5 text-xs font-semibold hover:bg-muted"
-                activeProps={ACTIVE_LINK}
-              >
-                {label}
-              </Link>
-            ))}
-          </div>
         </div>
       </nav>
     </div>
