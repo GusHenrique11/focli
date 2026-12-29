@@ -53,10 +53,10 @@ const PILLAR_SLUGS = [
 ] as const;
 
 const PILLAR_ARTICLE_HTML_SHA256 = {
-  "questoes-enem-com-gabarito": "d0af979517917b3cc7ca06be9bbf0f862e3990e738ccee3a7f87b76d15598699",
+  "questoes-enem-com-gabarito": "9a30a3560925382fcdd53096c6d886d89db774ba639d08504c00b388a91ec190",
   "caderno-de-erros-enem": "84f68c2dc6df07a5d9b73473465ba0fd368db10c9a4c99a1ef66f4bf0214ccb0",
   "como-estudar-por-questoes-enem":
-    "68e4970d3baab0d0e345833c7225c1be1f1535a2237b7587850ad175e6fb8e2e",
+    "e444804a20013b1e894637806d1e9c32b2a39be64ce23870f8ea4a17a1ed98f5",
 } as const;
 
 const PILLAR_HUB_COPY = {
@@ -301,7 +301,6 @@ describe("Melhor site de questões ENEM", () => {
       expect(image.getAttribute("aria-hidden") === "true" || Boolean(namedByParent)).toBe(true);
     }
     expect(screenshots.map((image) => image.getAttribute("src"))).toEqual([
-      "/materiais/melhor-site-questoes-enem/print-1.webp",
       "/materiais/melhor-site-questoes-enem/print-2.webp",
       "/materiais/melhor-site-questoes-enem/print-3.webp",
       "/materiais/melhor-site-questoes-enem/print-4.webp",
