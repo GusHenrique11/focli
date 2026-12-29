@@ -60,7 +60,7 @@ export function AuthLayout({
           <main
             id="conteudo-principal"
             tabIndex={-1}
-            className="enem-card flex min-w-0 px-5 py-9 sm:px-10 sm:py-12 [--color-input:var(--enem-control)] [--color-subtle:var(--enem-muted)] [--foreground:var(--enem-ink)] [--muted:var(--enem-soft)] [--muted-foreground:var(--enem-muted)] [--subtle:var(--enem-muted)] [&_.btn-outline]:min-h-11 [&_.btn-primary]:min-h-11 [&_.btn-primary:hover]:transform-none [&_.field]:min-h-11 [&_.field]:text-base"
+            className="enem-card flex min-w-0 px-5 py-9 sm:px-10 sm:py-12 [&_.btn-outline]:min-h-11 [&_.btn-primary]:min-h-11 [&_.field]:min-h-11 [&_.field]:text-base"
           >
             <div className="mx-auto w-full max-w-[390px]">
               <div className="mb-6 flex items-center gap-3 md:hidden">

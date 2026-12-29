@@ -177,7 +177,7 @@ export function StudyPlanPage() {
       <main
         id="conteudo-principal"
         tabIndex={-1}
-        className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-12"
+        className="mx-auto max-w-4xl px-4 py-8 sm:px-6 md:px-8 sm:py-12"
       >
         <div className="min-w-0 space-y-6">
           <header className="max-w-3xl space-y-3">
@@ -215,7 +215,7 @@ export function StudyPlanPage() {
                 id="curso-lista"
                 role="listbox"
                 aria-label="Cursos do Sisu 2026"
-                className="mt-2 max-h-64 overflow-auto rounded-lg border border-[var(--enem-line)] bg-card"
+                className="mt-2 max-h-64 divide-y divide-[var(--apple-separator)] overflow-auto rounded-2xl border border-[var(--enem-line)] bg-card"
               >
                 {matches.map((course) => (
                   <li key={course.id} role="option" aria-selected={course.id === courseId}>

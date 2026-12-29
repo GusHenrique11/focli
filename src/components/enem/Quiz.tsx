@@ -269,14 +269,16 @@ export function Quiz({
                           ? "es"
                           : undefined
                     }
-                    className="max-w-[65ch] border-l-2 border-[var(--enem-line)] pl-4 leading-relaxed"
+                    className="max-w-[65ch] rounded-r-2xl border-l-[3px] border-[var(--apple-blue)] bg-[var(--apple-fill)] py-3 pl-4 pr-4 font-[var(--font-editorial)] leading-relaxed"
                   >
                     {question.passage}
                   </p>
                 )}
-                <p className="max-w-[65ch] leading-relaxed">{question.prompt}</p>
+                <p className="max-w-[65ch] text-[0.98rem] leading-relaxed">{question.prompt}</p>
                 {question.note && (
-                  <p className="rounded-xl bg-muted p-3 text-sm">{question.note}</p>
+                  <p className="rounded-2xl bg-[var(--apple-fill)] px-4 py-3 text-sm leading-relaxed text-[var(--enem-muted)]">
+                    {question.note}
+                  </p>
                 )}
               </>
             ) : (
@@ -336,19 +338,19 @@ export function Quiz({
                       onChange={() => setSelected(index)}
                       className="size-4 shrink-0"
                     />
-                    <span className="rounded-md bg-muted px-2 py-1 text-sm font-bold">
+                    <span className="grid size-7 shrink-0 place-items-center rounded-full bg-[var(--apple-fill)] text-xs font-bold">
                       {String.fromCharCode(65 + index)}
                     </span>
                     <span className="min-w-0 flex-1">{option}</span>
                     {state === "correct" && (
-                      <Chip>
-                        <Check size={14} aria-hidden /> Gabarito
-                      </Chip>
+                      <span className="inline-flex w-fit items-center gap-1 rounded-full bg-[var(--apple-green-tint)] px-2.5 py-1 text-xs font-semibold text-[var(--apple-green)]">
+                        <Check size={14} strokeWidth={2.25} aria-hidden /> Gabarito
+                      </span>
                     )}
                     {state === "incorrect" && (
-                      <Chip>
-                        <X size={14} aria-hidden /> Sua resposta
-                      </Chip>
+                      <span className="inline-flex w-fit items-center gap-1 rounded-full bg-[var(--apple-red-tint)] px-2.5 py-1 text-xs font-semibold text-[var(--apple-red)]">
+                        <X size={14} strokeWidth={2.25} aria-hidden /> Sua resposta
+                      </span>
                     )}
                   </label>
                 );

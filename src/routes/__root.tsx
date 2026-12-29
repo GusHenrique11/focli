@@ -13,6 +13,7 @@ import { Toaster } from "sonner";
 
 import appCss from "../styles.css?url";
 import studyCss from "../components/enem/study.css?url";
+import { APPLE_APPEARANCE_INIT_SCRIPT } from "@/lib/apple-theme";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { PublicSiteHeader } from "@/components/site/PublicSiteHeader";
 import { Mascot } from "@/components/volta/Mascot";
@@ -28,10 +29,10 @@ function NotFoundComponent() {
         tabIndex={-1}
         className="grid min-h-[calc(100dvh-4rem)] place-items-center p-4 sm:p-6"
       >
-        <div className="enem-card w-full max-w-md p-6 text-center sm:p-8">
+        <div className="enem-card w-full max-w-md p-7 text-center sm:p-9">
           <Mascot alt="" size={88} className="mx-auto" />
           <p className="enem-kicker mt-4">Erro 404</p>
-          <h1 className="mt-3 font-display text-[clamp(1.7rem,4vw,2.15rem)] leading-[1.12] font-semibold tracking-[-0.04em]">
+          <h1 className="mt-2 font-display text-[clamp(1.65rem,4vw,2.1rem)] leading-[1.12] font-semibold tracking-[-0.03em]">
             Página não encontrada
           </h1>
           <p className="mt-2 text-sm leading-relaxed text-[var(--enem-muted)]">
@@ -61,9 +62,9 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
       tabIndex={-1}
       className="enem-shell grid min-h-dvh place-items-center p-4 sm:p-6"
     >
-      <div className="enem-card w-full max-w-md p-6 text-center sm:p-8">
+      <div className="enem-card w-full max-w-md p-7 text-center sm:p-9">
         <Mascot alt="" size={88} className="mx-auto" />
-        <h1 className="mt-4 font-display text-[clamp(1.7rem,4vw,2.15rem)] leading-[1.12] font-semibold tracking-[-0.04em]">
+        <h1 className="mt-4 font-display text-[clamp(1.65rem,4vw,2.1rem)] leading-[1.12] font-semibold tracking-[-0.03em]">
           Esta página não carregou
         </h1>
         <p className="mt-2 text-sm leading-relaxed text-[var(--enem-muted)]">
@@ -93,7 +94,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   head: () => ({
     meta: [
       { charSet: "utf-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1" },
+      { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
+      { name: "theme-color", media: "(prefers-color-scheme: light)", content: "#F2F2F7" },
+      { name: "theme-color", media: "(prefers-color-scheme: dark)", content: "#000000" },
+      { name: "apple-mobile-web-app-capable", content: "yes" },
+      { name: "apple-mobile-web-app-status-bar-style", content: "default" },
+      { name: "apple-mobile-web-app-title", content: "Focli" },
       { property: "og:site_name", content: "Focli" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -106,7 +112,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap",
       },
     ],
   }),
@@ -120,8 +126,9 @@ const GA_MEASUREMENT_ID = "G-DHFJY10C0W";
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="pt-BR">
+    <html lang="pt-BR" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: APPLE_APPEARANCE_INIT_SCRIPT }} />
         <script
           async
           src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
@@ -141,7 +148,7 @@ gtag('config', '${GA_MEASUREMENT_ID}');`,
       <body>
         <a
           href="#conteudo-principal"
-          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-card focus:px-4 focus:py-3 focus:text-foreground focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-ring"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-card focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-foreground focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-ring"
         >
           Pular para o conteúdo principal
         </a>

@@ -82,7 +82,7 @@ function ArenaPageBody() {
 
       <nav
         aria-label="Seções da Arena"
-        className="flex max-w-full flex-wrap gap-x-4 gap-y-1 border-b border-[var(--enem-line)]"
+        className="inline-flex max-w-full flex-wrap gap-1 rounded-2xl bg-[var(--apple-fill)] p-1.5 sm:rounded-full"
       >
         {ARENA_SECTIONS.map(({ id, label, icon: Icon }) => {
           const active = section === id;
@@ -95,7 +95,7 @@ function ArenaPageBody() {
               aria-pressed={active}
               className="enem-area-tab inline-flex max-w-full items-center gap-2"
             >
-              <Icon className="size-4 shrink-0" aria-hidden />
+              <Icon className="size-4 shrink-0" strokeWidth={1.75} aria-hidden />
               {label}
             </button>
           );
