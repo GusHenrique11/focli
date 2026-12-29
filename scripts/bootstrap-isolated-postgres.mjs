@@ -45,7 +45,17 @@ try {
   for (const file of (await readdir("drizzle/migrations"))
     .filter((f) => f.endsWith(".sql"))
     .sort()) {
-    await db.unsafe(await readFile(path.join("drizzle/migrations", file), "utf8"));
+    let sql = await readFile(path.join("drizzle/migrations", file), "utf8");
+    if (file === "0018_arena_and_question_rewards.sql") {
+      const marker = "-- 0017_missoes_por_questoes.sql";
+      const start = sql.indexOf(marker);
+      if (start < 0 || sql.indexOf(marker, start + marker.length) !== -1)
+        throw new Error("0018 question-reward section missing");
+      sql = sql.slice(start);
+      if (!sql.includes("CREATE TABLE IF NOT EXISTS public.question_xp_awards"))
+        throw new Error("0018 question-reward section missing");
+    }
+    await db.unsafe(sql);
     console.log(`Applied isolated migration: ${file}`);
   }
 } finally {
