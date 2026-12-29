@@ -24,9 +24,7 @@ const EXPLORE_ITEMS = [
   { to: "/mascote", label: "Mascote", icon: Sparkles },
 ] as const;
 
-type AppRoute =
-  | (typeof STUDY_ITEMS)[number]["to"]
-  | (typeof EXPLORE_ITEMS)[number]["to"];
+type AppRoute = (typeof STUDY_ITEMS)[number]["to"] | (typeof EXPLORE_ITEMS)[number]["to"];
 
 function isActivePath(pathname: string, to: AppRoute) {
   if (to === "/progresso-enem") return pathname === "/progresso-enem" || pathname === "/progresso";
@@ -36,9 +34,11 @@ function isActivePath(pathname: string, to: AppRoute) {
 export function AppSubNav() {
   const { pathname } = useLocation();
 
-  function renderItem(
-    item: { readonly to: AppRoute; readonly label: string; readonly icon: typeof Home },
-  ) {
+  function renderItem(item: {
+    readonly to: AppRoute;
+    readonly label: string;
+    readonly icon: typeof Home;
+  }) {
     const active = isActivePath(pathname, item.to);
     const Icon = item.icon;
     return (
@@ -53,12 +53,7 @@ export function AppSubNav() {
             : "font-medium text-muted-foreground hover:bg-[var(--apple-fill)] hover:text-foreground")
         }
       >
-        <Icon
-          size={17}
-          strokeWidth={active ? 2 : 1.75}
-          className="shrink-0"
-          aria-hidden
-        />
+        <Icon size={17} strokeWidth={active ? 2 : 1.75} className="shrink-0" aria-hidden />
         <span className="truncate">{item.label}</span>
       </Link>
     );

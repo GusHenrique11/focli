@@ -1,13 +1,5 @@
 import { Link, useNavigate } from "@tanstack/react-router";
-import {
-  ArrowRight,
-  Atom,
-  BookText,
-  Calculator,
-  Check,
-  ChevronDown,
-  Globe2,
-} from "lucide-react";
+import { ArrowRight, Atom, BookText, Calculator, Check, ChevronDown, Globe2 } from "lucide-react";
 import { useId, useState } from "react";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { HOME_FAQ } from "@/lib/faq";
@@ -280,10 +272,7 @@ export function EnemLanding() {
                 </h2>
                 <ul className="mt-2.5 flex flex-wrap gap-2 text-xs font-semibold text-[var(--apple-green)]">
                   {areas.map(({ name }) => (
-                    <li
-                      key={name}
-                      className="rounded-full bg-[var(--apple-green-tint)] px-3 py-1"
-                    >
+                    <li key={name} className="rounded-full bg-[var(--apple-green-tint)] px-3 py-1">
                       {name}
                     </li>
                   ))}

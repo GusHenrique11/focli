@@ -35,10 +35,18 @@ export function applyAppleAppearance(appearance: AppleAppearance): void {
 }
 
 export function useAppleAppearance() {
-  const [appearance, setAppearanceState] = useState<AppleAppearance>(() => readStoredAppearance());
-  const [isDark, setIsDark] = useState<boolean>(() => resolveDark(readStoredAppearance()));
+  // First render matches SSR. The inline head script already painted the saved theme.
+  const [appearance, setAppearanceState] = useState<AppleAppearance>("system");
+  const [isDark, setIsDark] = useState(false);
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
+    setAppearanceState(readStoredAppearance());
+    setReady(true);
+  }, []);
+
+  useEffect(() => {
+    if (!ready) return;
     applyAppleAppearance(appearance);
     setIsDark(resolveDark(appearance));
     if (appearance !== "system" || typeof window.matchMedia !== "function") return;
@@ -49,7 +57,7 @@ export function useAppleAppearance() {
     };
     mq.addEventListener?.("change", onChange);
     return () => mq.removeEventListener?.("change", onChange);
-  }, [appearance]);
+  }, [appearance, ready]);
 
   function setAppearance(next: AppleAppearance) {
     setAppearanceState(next);

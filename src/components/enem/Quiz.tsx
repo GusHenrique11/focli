@@ -604,7 +604,7 @@ function MissionSession({
     );
   }
   return (
-    <div className="space-y-5">
+    <div className="enem-mission-session space-y-5">
       <div className="enem-card space-y-2 px-4 py-3">
         <p className="text-sm text-muted-foreground">
           {progress.completed} de {mission.length} questões respondidas na missão

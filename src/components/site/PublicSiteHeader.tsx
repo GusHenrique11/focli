@@ -13,7 +13,10 @@ export function PublicSiteHeader() {
     <header className="apple-glass sticky top-0 z-30 border-b pt-[env(safe-area-inset-top)]">
       <div className="mx-auto flex min-h-[3.75rem] max-w-[1440px] flex-wrap items-center justify-between gap-3 px-4 py-2 sm:px-6 lg:px-8">
         <FocliLogo />
-        <nav aria-label="Navegação do site" className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+        <nav
+          aria-label="Navegação do site"
+          className="flex flex-wrap items-center gap-1.5 sm:gap-2"
+        >
           <div className="flex flex-wrap items-center gap-0.5 rounded-full bg-[var(--apple-fill)] p-1">
             {NAV_ITEMS.map(({ to, label }) => (
               <Link

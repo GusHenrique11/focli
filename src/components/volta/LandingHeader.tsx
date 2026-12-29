@@ -50,7 +50,10 @@ export function LandingHeader() {
         </nav>
         <div className="flex min-w-0 items-center gap-3 sm:gap-4 lg:gap-5">
           {inside ? (
-            <Link to="/hoje" className="btn-primary px-4 py-2.5 text-xs md:px-5 md:py-2.5 md:text-sm">
+            <Link
+              to="/hoje"
+              className="btn-primary px-4 py-2.5 text-xs md:px-5 md:py-2.5 md:text-sm"
+            >
               Ir para Hoje <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
             </Link>
           ) : (
@@ -76,7 +79,11 @@ export function LandingHeader() {
             aria-controls={menuId}
             onClick={() => setOpen(!open)}
           >
-            {open ? <X className="h-5 w-5" strokeWidth={1.75} /> : <Menu className="h-5 w-5" strokeWidth={1.75} />}
+            {open ? (
+              <X className="h-5 w-5" strokeWidth={1.75} />
+            ) : (
+              <Menu className="h-5 w-5" strokeWidth={1.75} />
+            )}
           </button>
         </div>
         {open && (
