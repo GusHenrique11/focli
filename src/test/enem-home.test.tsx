@@ -88,7 +88,7 @@ describe("ENEM homepage identity-safe entry", () => {
     render(<EnemLanding />);
     expect(screen.getAllByText(/3\.100\+ questões oficiais/).length).toBeGreaterThan(0);
     expect(screen.getByText(/ENEM 2024 • Questão 140/)).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Confirmar resposta" })).toBeEnabled();
+    expect(screen.getByRole("button", { name: "Começar prática grátis" })).toBeEnabled();
     expect(screen.getByRole("link", { name: "Ver prova oficial do Inep" })).toHaveAttribute(
       "href",
       expect.stringContaining("download.inep.gov.br"),
@@ -100,7 +100,8 @@ describe("ENEM homepage identity-safe entry", () => {
     expect(document.body.textContent).not.toMatch(/Premium/);
     expect(document.body.textContent).not.toMatch(/simulados/i);
     expect(document.body.textContent).not.toMatch(/Sem anúncios/);
-    fireEvent.click(screen.getByRole("button", { name: "Confirmar resposta" }));
+    expect(document.body.textContent).not.toMatch(/no modo visitante, segue o horário/i);
+    fireEvent.click(screen.getByRole("button", { name: "Começar prática grátis" }));
     expect(harness.navigate).toHaveBeenCalledExactlyOnceWith({
       to: "/questoes",
       search: { sessao: "missao" },
@@ -125,10 +126,9 @@ describe("ENEM homepage identity-safe entry", () => {
     expect(screen.queryByText("1/5 hoje")).not.toBeInTheDocument();
     expect(screen.queryByText(/Gabarito B/)).not.toBeInTheDocument();
     expect(screen.queryByText(/Acertou!/)).not.toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Criar conta grátis" })).toHaveAttribute(
-      "href",
-      "/cadastro",
-    );
+    const signupLink = screen.getByRole("link", { name: "Criar conta grátis" });
+    expect(signupLink).toHaveAttribute("href", "/cadastro");
+    expect(signupLink.className).toContain("min-h-11");
 
     for (const area of ["Matemática", "Ciências da Natureza", "Ciências Humanas", "Linguagens"]) {
       const link = screen.getByRole("link", { name: new RegExp(area) });
@@ -139,6 +139,7 @@ describe("ENEM homepage identity-safe entry", () => {
   it("permite retorno tátil na Q140 apenas para conta logada", () => {
     harness.mode = "user";
     render(<EnemLanding />);
+    expect(screen.getByRole("button", { name: "Confirmar resposta" })).toBeEnabled();
     expect(screen.getByText("0/5 hoje")).toBeInTheDocument();
     fireEvent.click(screen.getByLabelText(/Muito bom e regular/));
     expect(screen.getByText("1/5 hoje")).toBeInTheDocument();

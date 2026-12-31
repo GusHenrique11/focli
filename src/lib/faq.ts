@@ -3,7 +3,7 @@
 export const HOME_FAQ: [string, string][] = [
   [
     "O que posso fazer de graça?",
-    "No plano gratuito, você pode responder até 5 questões por dia e ver o gabarito após responder. Para contas, o dia segue o horário de Fortaleza; no modo visitante, segue o horário local do navegador.",
+    "No plano gratuito, você pode responder até 5 questões por dia com conta gratuita e ver o gabarito após responder. O limite diário segue o horário de Fortaleza.",
   ],
   [
     "O que o Focli Plus libera?",

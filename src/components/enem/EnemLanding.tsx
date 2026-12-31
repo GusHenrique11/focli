@@ -488,7 +488,7 @@ export function EnemLanding() {
                     <Link
                       to="/cadastro"
                       search={{ next: "/questoes?sessao=missao" }}
-                      className="enem-link inline-flex min-h-9 shrink-0 items-center font-semibold"
+                      className="enem-link inline-flex min-h-11 shrink-0 items-center font-semibold"
                     >
                       Criar conta grátis
                     </Link>
@@ -502,7 +502,7 @@ export function EnemLanding() {
                     onClick={startFirstQuestion}
                     className="enem-button enem-button-secondary w-full sm:w-auto"
                   >
-                    Confirmar resposta
+                    {isSignedIn ? "Confirmar resposta" : "Começar prática grátis"}
                   </button>
                   <a
                     className="enem-source inline-flex min-h-11 items-center text-sm font-medium"
