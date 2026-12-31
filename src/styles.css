@@ -1,5 +1,8 @@
 @import "tailwindcss" source(none);
+@import "./components/enem/study.css";
 @source "../src";
+@source not "../src/test";
+@source not "../src/content";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -29,6 +32,82 @@
     U+2026, U+2039-203A, U+20AC, U+2122, U+2212;
 }
 
+/* Self-hosted OFL Reading & Quiz Quote Serif — Source Serif 4 (zero runtime Google Fonts) */
+@font-face {
+  font-family: "Source Serif 4";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/source-serif-4-latin-ext-400-normal.woff2") format("woff2");
+  unicode-range:
+    U+20, U+A0, U+100-12B, U+12E-130, U+134-151, U+154-165, U+168-17F, U+18F, U+192, U+1A0-1A1,
+    U+1AF-1B0, U+1CD-1DC, U+1E6-1E7, U+1F8-1F9, U+218-21B, U+237, U+251, U+259, U+261, U+2B0,
+    U+2B2-2B3, U+2B7-2B8, U+2BC, U+2BE-2BF, U+2C7-2CC, U+2DD, U+2E1-2E3, U+300-301, U+303-304,
+    U+306-30C, U+31B, U+323, U+326-329, U+32E, U+331, U+1E0C-1E0F, U+1E20-1E21, U+1E24-1E25,
+    U+1E80-1E85, U+1E9E, U+1EF2-1EF9;
+}
+
+@font-face {
+  font-family: "Source Serif 4";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/source-serif-4-latin-400-normal.woff2") format("woff2");
+  unicode-range:
+    U+20-7E, U+A0-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+300-304, U+308-309, U+2013-2014,
+    U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+20AC, U+2122, U+2212;
+}
+
+@font-face {
+  font-family: "Source Serif 4";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/source-serif-4-latin-ext-600-normal.woff2") format("woff2");
+  unicode-range:
+    U+20, U+A0, U+100-12B, U+12E-130, U+134-151, U+154-165, U+168-17F, U+18F, U+192, U+1A0-1A1,
+    U+1AF-1B0, U+1CD-1DC, U+1E6-1E7, U+1F8-1F9, U+218-21B, U+237, U+251, U+259, U+261, U+2B0,
+    U+2B2-2B3, U+2B7-2B8, U+2BC, U+2BE-2BF, U+2C7-2CC, U+2DD, U+2E1-2E3, U+300-301, U+303-304,
+    U+306-30C, U+31B, U+323, U+326-329, U+32E, U+331, U+1E0C-1E0F, U+1E20-1E21, U+1E24-1E25,
+    U+1E80-1E85, U+1E9E, U+1EF2-1EF9;
+}
+
+@font-face {
+  font-family: "Source Serif 4";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/source-serif-4-latin-600-normal.woff2") format("woff2");
+  unicode-range:
+    U+20-7E, U+A0-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+300-304, U+308-309, U+2013-2014,
+    U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+20AC, U+2122, U+2212;
+}
+
+@font-face {
+  font-family: "Source Serif 4";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/source-serif-4-latin-ext-700-normal.woff2") format("woff2");
+  unicode-range:
+    U+20, U+A0, U+100-12B, U+12E-130, U+134-151, U+154-165, U+168-17F, U+18F, U+192, U+1A0-1A1,
+    U+1AF-1B0, U+1CD-1DC, U+1E6-1E7, U+1F8-1F9, U+218-21B, U+237, U+251, U+259, U+261, U+2B0,
+    U+2B2-2B3, U+2B7-2B8, U+2BC, U+2BE-2BF, U+2C7-2CC, U+2DD, U+2E1-2E3, U+300-301, U+303-304,
+    U+306-30C, U+31B, U+323, U+326-329, U+32E, U+331, U+1E0C-1E0F, U+1E20-1E21, U+1E24-1E25,
+    U+1E80-1E85, U+1E9E, U+1EF2-1EF9;
+}
+
+@font-face {
+  font-family: "Source Serif 4";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/source-serif-4-latin-700-normal.woff2") format("woff2");
+  unicode-range:
+    U+20-7E, U+A0-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+300-304, U+308-309, U+2013-2014,
+    U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+20AC, U+2122, U+2212;
+}
+
 @theme inline {
   --font-display:
     -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", system-ui,
@@ -36,7 +115,7 @@
   --font-sans:
     -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", system-ui,
     sans-serif;
-  --font-editorial: ui-serif, "New York", "Source Serif 4", Georgia, serif;
+  --font-editorial: "Source Serif 4", ui-serif, "New York", Georgia, serif;
   --font-authorial: "Instrument Serif", ui-serif, Georgia, serif;
   --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
 
@@ -666,6 +745,7 @@
 .focli-home-world {
   position: relative;
   background-color: var(--apple-bg);
+  background-attachment: scroll;
   color: var(--apple-label);
   background-image:
     radial-gradient(ellipse 92% 40% at 50% -4%, rgba(176, 202, 244, 0.42), transparent 68%),

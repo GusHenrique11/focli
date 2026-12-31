@@ -27,7 +27,6 @@ import {
 } from "@/lib/study-plan/storage";
 import { saoPauloDay } from "@/lib/volta-data";
 import { useVolta } from "@/lib/volta-store";
-import "@/components/enem/study.css";
 
 const TITLE = "Plano de estudos para o ENEM — Focli";
 const DESCRIPTION =

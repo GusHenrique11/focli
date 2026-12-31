@@ -11,8 +11,7 @@ import {
 import { useEffect, type ReactNode } from "react";
 import { Toaster } from "sonner";
 
-import appCss from "../styles.css?url";
-import "@/components/enem/study.css";
+import appCss from "../styles.css?inline";
 import { APPLE_APPEARANCE_INIT_SCRIPT } from "@/lib/apple-theme";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { PublicSiteHeader } from "@/components/site/PublicSiteHeader";
@@ -104,10 +103,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [
-      { rel: "stylesheet", href: appCss },
-      { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
-    ],
+    links: [{ rel: "icon", type: "image/svg+xml", href: "/favicon.svg" }],
   }),
   shellComponent: RootShell,
   component: RootComponent,
@@ -117,10 +113,24 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 const GA_MEASUREMENT_ID = "G-DHFJY10C0W";
 
+function resolveRootCss() {
+  if (import.meta.env.SSR) return appCss;
+  if (typeof document !== "undefined") {
+    return document.getElementById("focli-app-css")?.textContent ?? "";
+  }
+  return "";
+}
+
 function RootShell({ children }: { children: ReactNode }) {
+  const rootCss = resolveRootCss();
   return (
     <html lang="pt-BR" suppressHydrationWarning>
       <head>
+        <style
+          id="focli-app-css"
+          suppressHydrationWarning
+          dangerouslySetInnerHTML={{ __html: rootCss }}
+        />
         <script dangerouslySetInnerHTML={{ __html: APPLE_APPEARANCE_INIT_SCRIPT }} />
         <script
           async

@@ -18,9 +18,15 @@
 
   background-color: var(--apple-bg);
   background-image: var(--apple-ambient-glow);
-  background-attachment: fixed;
+  background-attachment: scroll;
   color: var(--apple-label);
   accent-color: var(--apple-blue);
+}
+
+@media (min-width: 768px) {
+  .enem-shell {
+    background-attachment: fixed;
+  }
 }
 
 /* Content Layer: Inset Grouped Cards (NEVER Liquid Glass per Apple HIG) */
