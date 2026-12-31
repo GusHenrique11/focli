@@ -26,6 +26,9 @@ export default defineConfig({
     },
     resolve: {
       alias: {
+        "entities/decode": fileURLToPath(
+          new URL("./node_modules/entities/lib/esm/decode.js", import.meta.url),
+        ),
         "entities/lib/decode.js": fileURLToPath(
           new URL("./node_modules/entities/lib/decode.js", import.meta.url),
         ),
