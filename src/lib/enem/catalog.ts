@@ -8,6 +8,17 @@ export const AREAS = [
 ] as const;
 export type Area = (typeof AREAS)[number];
 
+export const AREA_ACCENT_COLOR: Record<Area, string> = {
+  Matemática: "#FF5A4E",
+  "Ciências da Natureza": "#0FA3B1",
+  "Ciências Humanas": "#F5A524",
+  Linguagens: "#7B5CFF",
+};
+
+export function areaAccent(area: string): string {
+  return (AREA_ACCENT_COLOR as Record<string, string>)[area] ?? "#006EFE";
+}
+
 export const APPLICATIONS = ["Regular", "Digital", "PPL", "2ª aplicação", "Estilo ENEM"] as const;
 export type Application = (typeof APPLICATIONS)[number];
 
