@@ -12,7 +12,7 @@ import { useEffect, type ReactNode } from "react";
 import { Toaster } from "sonner";
 
 import appCss from "../styles.css?url";
-import studyCss from "../components/enem/study.css?url";
+import "@/components/enem/study.css";
 import { APPLE_APPEARANCE_INIT_SCRIPT } from "@/lib/apple-theme";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { PublicSiteHeader } from "@/components/site/PublicSiteHeader";
@@ -106,14 +106,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     ],
     links: [
       { rel: "stylesheet", href: appCss },
-      { rel: "stylesheet", href: studyCss },
       { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap",
-      },
     ],
   }),
   shellComponent: RootShell,
