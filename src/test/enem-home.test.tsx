@@ -107,4 +107,42 @@ describe("ENEM homepage identity-safe entry", () => {
     });
     expect(harness.startGuest).toHaveBeenCalledExactlyOnceWith({ origin: "home" });
   });
+
+  it("bloqueia a Q140 para visitantes, convida a criar conta grátis e mantém links das 4 apostilas", () => {
+    harness.mode = "none";
+    render(<EnemLanding />);
+    expect(screen.getByText("Gabarito na hora")).toBeInTheDocument();
+    expect(screen.queryByText("Gabarito comentado")).not.toBeInTheDocument();
+    expect(
+      screen.getByText("A correção pelo gabarito acontece na prática, com conta gratuita."),
+    ).toBeInTheDocument();
+    expect(screen.queryByText("O Focli corrige redação do ENEM?")).not.toBeInTheDocument();
+
+    const optionButton = screen.getByRole("button", { name: /Muito bom e regular/ });
+    expect(optionButton).toHaveAttribute("aria-disabled", "true");
+    fireEvent.click(optionButton);
+
+    expect(screen.queryByText("1/5 hoje")).not.toBeInTheDocument();
+    expect(screen.queryByText(/Gabarito B/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Acertou!/)).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Criar conta grátis" })).toHaveAttribute(
+      "href",
+      "/cadastro",
+    );
+
+    for (const area of ["Matemática", "Ciências da Natureza", "Ciências Humanas", "Linguagens"]) {
+      const link = screen.getByRole("link", { name: new RegExp(area) });
+      expect(link).toHaveAttribute("href", "/questoes");
+    }
+  });
+
+  it("permite retorno tátil na Q140 apenas para conta logada", () => {
+    harness.mode = "user";
+    render(<EnemLanding />);
+    expect(screen.getByText("0/5 hoje")).toBeInTheDocument();
+    fireEvent.click(screen.getByLabelText(/Muito bom e regular/));
+    expect(screen.getByText("1/5 hoje")).toBeInTheDocument();
+    expect(screen.getByText(/Gabarito B/)).toBeInTheDocument();
+    expect(screen.getByText(/Acertou!/)).toBeInTheDocument();
+  });
 });

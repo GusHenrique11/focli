@@ -1,72 +1,113 @@
 import { Link, useNavigate } from "@tanstack/react-router";
-import { ArrowRight, Atom, BookText, Calculator, Check, ChevronDown, Globe2 } from "lucide-react";
-import { useId, useState } from "react";
+import { ArrowRight, Check, ChevronDown, Lock } from "lucide-react";
+import { useEffect, useId, useRef, useState } from "react";
 import { SiteHeader } from "@/components/site/SiteHeader";
+import { StackToFive } from "@/components/enem/StackToFive";
 import { HOME_FAQ } from "@/lib/faq";
 import { useVolta } from "@/lib/volta-store";
-import "@/components/enem/study.css";
 
-const areas = [
+const HERO_WORDS = [
+  { text: "5", delay: "0ms" },
+  { text: "questões", delay: "35ms" },
+  { text: "do", delay: "70ms" },
+  { text: "ENEM", delay: "105ms" },
+  { text: "em", delay: "140ms" },
+  { text: "~10", delay: "175ms" },
+  { text: "min", delay: "205ms" },
+] as const;
+
+const FACT_CHIPS = [
+  "3.100+ questões oficiais",
+  "Provas oficiais do Inep",
+  "Gabarito na hora",
+  "PPL e 2ª aplicação",
+] as const;
+
+const WORKBOOKS = [
   {
     name: "Matemática",
-    subjects: "Números, formas e raciocínio",
-    icon: Calculator,
-    tint: "bg-[var(--apple-blue-tint)] text-[var(--apple-blue-text)]",
-  },
-  {
-    name: "Linguagens",
-    subjects: "Português, literatura e idiomas",
-    icon: BookText,
-    tint: "bg-[var(--apple-indigo-tint)] text-[var(--apple-indigo-text)]",
+    day: "2º dia",
+    subjects: "Funções, geometria, escala e probabilidade direto das provas oficiais.",
+    bg: "linear-gradient(155deg, #C8281D 0%, #9E1B12 100%)",
+    accent: "#FF5A4E",
+    textClass: "text-white",
+    subClass: "text-white/95",
+    tagClass: "bg-black/25 text-white",
   },
   {
     name: "Ciências da Natureza",
-    subjects: "Biologia, física e química",
-    icon: Atom,
-    tint: "bg-[var(--apple-green-tint)] text-[var(--apple-green)]",
+    day: "2º dia",
+    subjects: "Física, Química e Biologia no formato contextualizado do Inep.",
+    bg: "linear-gradient(155deg, #0B727D 0%, #075760 100%)",
+    accent: "#0FA3B1",
+    textClass: "text-white",
+    subClass: "text-white/95",
+    tagClass: "bg-black/25 text-white",
   },
   {
     name: "Ciências Humanas",
-    subjects: "História, geografia, filosofia e sociologia",
-    icon: Globe2,
-    tint: "bg-[var(--apple-orange-tint)] text-[var(--apple-orange)]",
+    day: "1º dia",
+    subjects: "História, Geografia, Filosofia e Sociologia sem decoreba solta.",
+    bg: "linear-gradient(155deg, #F5A524 0%, #DF8D0D 100%)",
+    accent: "#FFD074",
+    textClass: "text-[#1B1404]",
+    subClass: "text-[#1B1404]/90",
+    tagClass: "bg-[#1B1404]/12 text-[#1B1404]",
   },
-];
+  {
+    name: "Linguagens",
+    day: "1º dia",
+    subjects: "Interpretação, literatura, artes, inglês e espanhol das provas reais.",
+    bg: "linear-gradient(155deg, #6746F0 0%, #4D2FD1 100%)",
+    accent: "#7B5CFF",
+    textClass: "text-white",
+    subClass: "text-white/95",
+    tagClass: "bg-black/25 text-white",
+  },
+] as const;
 
-const steps = [
+const NARRATIVE_STEPS = [
   {
     number: "01",
-    title: "Comece com uma missão",
-    copy: "Pratique com um bloco curto de questões oficiais do ENEM.",
+    side: "left" as const,
+    chapter: "Pilha completa",
+    title: "3.100+ questões oficiais do Inep num só lugar",
+    copy: "Provas Regular, Digital, PPL e 2ª aplicação reunidas por área e assunto. Sem PDF perdido no celular.",
   },
   {
     number: "02",
-    title: "Entenda a resposta",
-    copy: "Confira o gabarito depois de responder e acompanhe seu progresso por área.",
+    side: "right" as const,
+    chapter: "Corte limpo",
+    title: "A pilha vira 5 cartões claros",
+    copy: "Em ~10 minutos você fecha a meta de hoje: uma questão oficial por vez, com gabarito na hora.",
   },
   {
     number: "03",
-    title: "Revise seus erros",
-    copy: "No Plus, consulte os comentários disponíveis e tente de novo no Caderno de Erros.",
+    side: "left" as const,
+    chapter: "Acerto e revisão",
+    title: "Errou? O Plus guarda para revisar",
+    copy: "No Focli Plus, o Caderno de Erros organiza cada questão errada com os comentários disponíveis para tentar de novo.",
   },
-];
+] as const;
 
-const freeFeatures = [
-  "Até 5 respostas por dia",
-  "Questões oficiais com filtros",
-  "Gabarito após responder",
-  "Progresso por área",
-];
+const FREE_FEATURES = [
+  "Até 5 respostas oficiais por dia na conta gratuita",
+  "Filtros por área, edição e aplicação (Regular, PPL, 2ª aplicação)",
+  "Gabarito oficial e link da prova do Inep após responder",
+  "Progresso salvo por área",
+] as const;
 
-const plusFeatures = [
-  "Tudo do Gratuito",
+const PLUS_FEATURES = [
   "Prática ilimitada no banco disponível",
-  "Caderno de Erros da sua conta",
-  "Comentários disponíveis e novas tentativas",
-];
+  "Caderno de Erros exclusivo do Plus com novas tentativas",
+  "Explicações e comentários disponíveis nas questões",
+  "Pix com liberação imediata ou cartão",
+] as const;
 
+// Verified directly against src/lib/enem/public-catalog.json (id: "2024-regular-d2-cd7-140", answer: 1)
 const SAMPLE_QUESTION = {
-  source: "Fonte Inep • Prova e gabarito • ENEM 2024 • Questão 140 • Matemática e suas Tecnologias",
+  source: "ENEM 2024 • Questão 140 • Matemática",
+  sourceMeta: "Fonte Inep • Caderno 7 azul • 2º dia",
   prompt:
     "Em uma maratona de 200 questões, João acertou 75%. Felipe acertou 30% menos questões que João. Pelas faixas abaixo, quais conceitos os dois receberam, respectivamente?",
   note: "Abaixo de 50%: insatisfatório · 50% a menos de 60%: regular · 60% a menos de 75%: bom · 75% a menos de 90%: muito bom · 90% ou mais: excelente",
@@ -77,6 +118,7 @@ const SAMPLE_QUESTION = {
     "Bom e regular",
     "Bom e insatisfatório",
   ],
+  answerIndex: 1,
   exam: "https://download.inep.gov.br/enem/provas_e_gabaritos/2024_PV_impresso_D2_CD7.pdf#page=17",
   key: "https://download.inep.gov.br/enem/provas_e_gabaritos/2024_GB_impresso_D2_CD7.pdf",
 } as const;
@@ -106,6 +148,47 @@ export function EnemLanding() {
   const navigate = useNavigate();
   const sampleName = useId();
   const [sampleChoice, setSampleChoice] = useState<number | null>(null);
+  const [guestPromptOpen, setGuestPromptOpen] = useState(false);
+  const [activeChapter, setActiveChapter] = useState(0);
+  const narrativeRef = useRef<HTMLElement | null>(null);
+  const heroTitleRef = useRef<HTMLHeadingElement | null>(null);
+
+  // Subtle scroll-driven kinetic exit on the hero headline (withjad technique, pure passive rAF)
+  useEffect(() => {
+    if (typeof window === "undefined" || typeof window.matchMedia !== "function") return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (window.innerWidth < 1024) return;
+
+    const heading = heroTitleRef.current;
+    if (!heading) return;
+
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const y = window.scrollY || 0;
+      const q = Math.max(0, Math.min(1, y / 420));
+      if (q <= 0.005) {
+        heading.style.transform = "";
+        heading.style.opacity = "";
+        heading.style.filter = "";
+        return;
+      }
+      const ease = Math.pow(q, 0.75);
+      heading.style.transform = `translate3d(-${(ease * 38).toFixed(1)}px, -${(ease * 12).toFixed(1)}px, 0)`;
+      heading.style.opacity = String(Math.max(0.18, 1 - ease * 0.82).toFixed(3));
+      heading.style.filter = ease > 0.08 ? `blur(${(ease * 5).toFixed(2)}px)` : "";
+    };
+
+    const onScroll = () => {
+      if (!raf) raf = window.requestAnimationFrame(update);
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      if (raf) window.cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, []);
 
   function openStudy(to: "/questoes" | "/hoje" | "/premium") {
     if (mode === "loading") return;
@@ -119,123 +202,300 @@ export function EnemLanding() {
     void navigate({ to: "/questoes", search: { sessao: "missao" } });
   }
 
+  const isSignedIn = mode === "user";
+  const sampleAnswered = isSignedIn && sampleChoice !== null;
+  const sampleHit = sampleAnswered && sampleChoice === SAMPLE_QUESTION.answerIndex;
+
   return (
-    <div className="enem-shell min-h-screen">
+    <div className="focli-home-world enem-shell min-h-screen">
       <SiteHeader />
-      <div className="mx-auto max-w-[1360px] px-4 sm:px-6 md:px-8 lg:px-10">
+
+      <div className="mx-auto max-w-[1280px] px-4 sm:px-6 md:px-8 lg:px-10">
         <main id="conteudo-principal" tabIndex={-1}>
+          {/* ── 01. HERO ABOVE THE FOLD ─────────────────────────────────── */}
           <section
             aria-labelledby="enem-home-title"
-            className="grid gap-8 py-8 sm:py-12 md:gap-10 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:items-start lg:gap-12 lg:py-14"
+            className="grid gap-8 pb-12 pt-6 sm:pb-16 sm:pt-10 lg:grid-cols-[minmax(0,1.02fr)_minmax(0,0.98fr)] lg:items-center lg:gap-12 lg:pb-20 lg:pt-12"
           >
             <div className="min-w-0">
-              <p className="inline-flex items-center rounded-full bg-[var(--apple-blue-tint)] px-3 py-1 text-xs font-semibold tracking-[0.04em] text-[var(--apple-blue-text)]">
-                Estudo diário para o ENEM
+              <p className="min-h-[1.15em] font-authorial text-[clamp(1.75rem,3vw,2.45rem)] leading-none italic text-[var(--apple-blue-text)]">
+                Hoje, só 5.
               </p>
+
               <h1
+                ref={heroTitleRef}
                 id="enem-home-title"
-                className="mt-4 max-w-xl font-display text-[clamp(2.25rem,5.2vw,3.8rem)] leading-[1.06] font-semibold tracking-[-0.038em] text-balance"
+                className="mt-2.5 max-w-[14ch] font-display text-[clamp(2.75rem,6vw,5rem)] leading-[1.01] font-bold tracking-[-0.045em] text-balance"
               >
-                5 questões do ENEM em ~10 min
+                {HERO_WORDS.map(({ text, delay }, i) => (
+                  <span key={text}>
+                    <span className="focli-word" style={{ ["--word-delay" as string]: delay }}>
+                      {text}
+                    </span>
+                    {i < HERO_WORDS.length - 1 ? " " : ""}
+                  </span>
+                ))}
               </h1>
-              <p className="mt-4 max-w-lg text-base leading-relaxed text-[var(--enem-muted)] sm:text-[1.0625rem]">
-                No navegador, no celular ou no PC. 3.100+ questões oficiais com prova e gabarito do
-                Inep.
+
+              <p className="mt-4 max-w-[34rem] text-base leading-relaxed text-[var(--enem-muted)] sm:mt-5 sm:text-[1.08rem]">
+                3.100+ questões oficiais do Inep com prova original e gabarito. Crie sua conta
+                grátis e feche as 5 de hoje.
               </p>
-              <div className="mt-7">
+
+              {/* Single Primary CTA — always above the fold on mobile (390×844) */}
+              <div className="mt-6 flex flex-col gap-3 sm:mt-7 sm:flex-row sm:items-center sm:gap-5">
                 <button
                   type="button"
                   disabled={mode === "loading"}
                   onClick={startFirstQuestion}
-                  className="enem-button w-full sm:w-auto disabled:cursor-not-allowed disabled:opacity-50"
+                  className="enem-button focli-hero-cta min-h-[3.25rem] w-full px-6 text-[0.975rem] sm:w-auto disabled:cursor-wait"
                 >
                   Começar 5 questões grátis
                   <ArrowRight size={17} strokeWidth={2} aria-hidden />
                 </button>
-                <p className="mt-3 text-xs text-[var(--enem-muted)]">
-                  5 questões grátis por dia com conta gratuita • Funciona no celular e PC
-                </p>
-                <p className="mt-4 text-sm text-[var(--enem-muted)]">
-                  <Link to="/plano-de-estudos-enem" className="enem-link font-semibold">
-                    Montar um plano de estudos grátis
-                  </Link>{" "}
-                  com as 3.100+ questões, no seu prazo e no seu curso.
-                </p>
                 <Link
                   to="/entrar"
-                  className="enem-link mt-1.5 inline-flex min-h-11 items-center text-sm font-semibold"
+                  className="enem-link inline-flex min-h-11 items-center justify-center text-sm font-semibold sm:justify-start"
                 >
                   Já tenho conta
                 </Link>
               </div>
-              <ul className="mt-7 space-y-2.5 border-t border-[var(--enem-line)] pt-6 text-sm leading-relaxed text-[var(--enem-muted)]">
-                <li className="flex items-start gap-2.5">
-                  <span
-                    className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-[var(--apple-green-tint)] text-[var(--apple-green)]"
-                    aria-hidden
-                  >
-                    <Check size={12} strokeWidth={2.5} />
-                  </span>
-                  <span>3.100+ questões oficiais do ENEM, com referência às provas do Inep</span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <span
-                    className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-[var(--apple-green-tint)] text-[var(--apple-green)]"
-                    aria-hidden
-                  >
-                    <Check size={12} strokeWidth={2.5} />
-                  </span>
-                  <span>Links diretos para os cadernos de prova e gabaritos oficiais</span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <span
-                    className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-[var(--apple-green-tint)] text-[var(--apple-green)]"
-                    aria-hidden
-                  >
-                    <Check size={12} strokeWidth={2.5} />
-                  </span>
-                  <span>Prática no navegador, com gabarito após responder e conta gratuita</span>
-                </li>
+
+              <p className="mt-3 text-xs leading-relaxed text-[var(--enem-muted)]">
+                5 questões grátis por dia com conta gratuita • Funciona no celular e PC
+              </p>
+
+              {/* Short factual chips (withjad pattern — zero filler adjectives) */}
+              <ul
+                aria-label="Fatos sobre o banco do Focli"
+                className="mt-5 flex flex-wrap gap-2 sm:mt-6"
+              >
+                {FACT_CHIPS.map((fact) => (
+                  <li key={fact} className="focli-fact-chip">
+                    <span className="size-1.5 rounded-full bg-[var(--apple-blue)]" aria-hidden />
+                    {fact}
+                  </li>
+                ))}
               </ul>
+
+              <p className="mt-4 text-sm text-[var(--enem-muted)]">
+                <Link to="/plano-de-estudos-enem" className="enem-link font-semibold">
+                  Montar um plano de estudos grátis
+                </Link>{" "}
+                com as 3.100+ questões, no seu prazo e no seu curso.
+              </p>
             </div>
 
-            <div className="min-w-0 space-y-4">
-              <section aria-labelledby="home-sample-title" className="enem-card p-5 sm:p-6">
-                <p className="font-mono text-[0.72rem] leading-relaxed tracking-[0.01em] text-[var(--enem-muted)]">
-                  {SAMPLE_QUESTION.source}
-                </p>
+            {/* Interactive Product Demo Card (ENEM 2024 Q140) */}
+            <div className="min-w-0">
+              <section
+                aria-labelledby="home-sample-title"
+                className="enem-card relative overflow-hidden p-5 sm:p-7"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <p className="font-mono text-[0.72rem] font-semibold tracking-[0.02em] text-foreground">
+                      {SAMPLE_QUESTION.source}
+                    </p>
+                    <p className="mt-0.5 text-[0.72rem] text-[var(--enem-muted)]">
+                      {SAMPLE_QUESTION.sourceMeta}
+                    </p>
+                  </div>
+
+                  {isSignedIn ? (
+                    <span
+                      aria-live="polite"
+                      className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-mono text-xs font-bold transition-all duration-200 ${
+                        sampleAnswered
+                          ? "focli-option-pop bg-[var(--apple-green-tint)] text-[var(--apple-green-text)] ring-1 ring-[var(--apple-green)]/35"
+                          : "bg-[var(--apple-fill)] text-[var(--enem-muted)]"
+                      }`}
+                    >
+                      {sampleAnswered ? (
+                        <>
+                          <Check size={13} strokeWidth={2.75} aria-hidden />
+                          1/5 hoje
+                        </>
+                      ) : (
+                        "0/5 hoje"
+                      )}
+                    </span>
+                  ) : (
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--apple-fill)] px-3 py-1 font-mono text-xs font-semibold text-[var(--enem-muted)]">
+                      <Lock size={12} strokeWidth={2.2} aria-hidden />
+                      Conta gratuita
+                    </span>
+                  )}
+                </div>
+
                 <h2 id="home-sample-title" className="sr-only">
                   Questão oficial de exemplo
                 </h2>
-                <p className="mt-4 text-[0.95rem] leading-relaxed sm:text-base">
+
+                <p className="mt-4 text-[0.95rem] leading-relaxed text-foreground sm:text-[1rem]">
                   {SAMPLE_QUESTION.prompt}
                 </p>
+
                 <p className="mt-3 rounded-xl bg-[var(--apple-fill)] px-3.5 py-2.5 text-xs leading-relaxed text-[var(--enem-muted)]">
                   {SAMPLE_QUESTION.note}
                 </p>
-                <fieldset className="mt-4 space-y-2">
-                  <legend className="sr-only">Escolha uma alternativa</legend>
-                  {SAMPLE_QUESTION.options.map((option, index) => (
-                    <label
-                      key={option}
-                      data-state={sampleChoice === index ? "selected" : "default"}
-                      className="enem-option flex min-h-12 items-center gap-3 px-3.5 py-2.5 has-[input:enabled]:cursor-pointer"
+
+                {isSignedIn ? (
+                  <fieldset className="mt-4 space-y-2">
+                    <legend className="sr-only">Escolha uma alternativa</legend>
+                    {SAMPLE_QUESTION.options.map((option, index) => {
+                      const isSelected = sampleChoice === index;
+                      const isCorrect = index === SAMPLE_QUESTION.answerIndex;
+                      const showCorrect = sampleAnswered && isCorrect;
+                      const showWrong = isSelected && !isCorrect;
+                      return (
+                        <label
+                          key={option}
+                          data-state={
+                            showCorrect
+                              ? "correct"
+                              : showWrong
+                                ? "wrong"
+                                : isSelected
+                                  ? "selected"
+                                  : "default"
+                          }
+                          className={`enem-option flex min-h-12 cursor-pointer items-center gap-3 px-3.5 py-2.5 transition-all duration-200 ${
+                            showCorrect
+                              ? "focli-option-pop !border-[var(--apple-green)] !bg-[var(--apple-green-tint)]"
+                              : showWrong
+                                ? "!border-[var(--apple-red)]/55 !bg-[var(--apple-red-tint)]"
+                                : ""
+                          }`}
+                        >
+                          <input
+                            type="radio"
+                            name={sampleName}
+                            checked={isSelected}
+                            onChange={() => setSampleChoice(index)}
+                            className="sr-only"
+                          />
+
+                          {showCorrect ? (
+                            <span
+                              className="grid size-7 shrink-0 place-items-center rounded-full bg-[var(--apple-green)] text-white"
+                              aria-hidden
+                            >
+                              <svg
+                                width="15"
+                                height="15"
+                                viewBox="0 0 20 20"
+                                fill="none"
+                                aria-hidden
+                              >
+                                <path
+                                  d="M4.5 10.5L8.3 14.2L15.8 6.2"
+                                  stroke="currentColor"
+                                  strokeWidth="2.6"
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
+                                  className="focli-check-path"
+                                />
+                              </svg>
+                            </span>
+                          ) : (
+                            <span
+                              className={`grid size-7 shrink-0 place-items-center rounded-full text-xs font-bold transition-colors ${
+                                showWrong
+                                  ? "bg-[var(--apple-red)] text-white"
+                                  : isSelected
+                                    ? "bg-[var(--apple-blue)] text-white"
+                                    : "bg-[var(--apple-fill)] text-foreground"
+                              }`}
+                              aria-hidden
+                            >
+                              {String.fromCharCode(65 + index)}
+                            </span>
+                          )}
+
+                          <span className="min-w-0 flex-1 text-sm font-medium sm:text-[0.9375rem]">
+                            {option}
+                          </span>
+
+                          {showCorrect && (
+                            <span className="shrink-0 font-mono text-[0.7rem] font-bold text-[var(--apple-green-text)]">
+                              Gabarito B
+                            </span>
+                          )}
+                        </label>
+                      );
+                    })}
+                  </fieldset>
+                ) : (
+                  <div
+                    role="group"
+                    aria-label="Alternativas bloqueadas para visitantes"
+                    className="mt-4 space-y-2"
+                  >
+                    {SAMPLE_QUESTION.options.map((option, index) => (
+                      <button
+                        key={option}
+                        type="button"
+                        aria-disabled="true"
+                        data-state="locked"
+                        onClick={() => setGuestPromptOpen(true)}
+                        className="enem-option flex min-h-12 w-full cursor-pointer items-center gap-3 px-3.5 py-2.5 text-left opacity-85 transition-colors hover:border-[var(--apple-separator-strong)] hover:opacity-100"
+                      >
+                        <span
+                          className="grid size-7 shrink-0 place-items-center rounded-full bg-[var(--apple-fill)] text-xs font-bold text-[var(--enem-muted)]"
+                          aria-hidden
+                        >
+                          {String.fromCharCode(65 + index)}
+                        </span>
+                        <span className="min-w-0 flex-1 text-sm font-medium text-foreground sm:text-[0.9375rem]">
+                          {option}
+                        </span>
+                        <Lock
+                          size={14}
+                          strokeWidth={2}
+                          className="shrink-0 text-[var(--enem-muted)]"
+                          aria-hidden
+                        />
+                      </button>
+                    ))}
+                  </div>
+                )}
+
+                {sampleAnswered && (
+                  <p
+                    role="status"
+                    className={`mt-3 rounded-xl px-3.5 py-2.5 text-xs leading-relaxed font-medium ${
+                      sampleHit
+                        ? "bg-[var(--apple-green-tint)] text-[var(--apple-green-text)]"
+                        : "bg-[var(--apple-fill)] text-foreground"
+                    }`}
+                  >
+                    {sampleHit
+                      ? "Acertou! João fez 75% (muito bom) e Felipe fez 52,5% (regular). Essa é a 1ª das 5."
+                      : "Quase — o gabarito oficial é B (Muito bom e regular): João fez 75% e Felipe, 52,5%."}
+                  </p>
+                )}
+
+                {!isSignedIn && guestPromptOpen && (
+                  <div
+                    role="status"
+                    aria-live="polite"
+                    className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--apple-blue)]/30 bg-[var(--apple-blue-tint)] px-3.5 py-2.5 text-xs leading-relaxed text-foreground"
+                  >
+                    <p className="font-medium">
+                      Crie sua conta grátis para responder às questões e ver o gabarito na hora.
+                    </p>
+                    <Link
+                      to="/cadastro"
+                      search={{ next: "/questoes?sessao=missao" }}
+                      className="enem-link inline-flex min-h-9 shrink-0 items-center font-semibold"
                     >
-                      <input
-                        type="radio"
-                        name={sampleName}
-                        checked={sampleChoice === index}
-                        onChange={() => setSampleChoice(index)}
-                        className="size-4 shrink-0"
-                      />
-                      <span className="grid size-7 shrink-0 place-items-center rounded-full bg-[var(--apple-fill)] text-xs font-bold">
-                        {String.fromCharCode(65 + index)}
-                      </span>
-                      <span className="min-w-0 flex-1 text-sm sm:text-[0.9375rem]">{option}</span>
-                    </label>
-                  ))}
-                </fieldset>
-                <div className="mt-5 flex flex-wrap items-center gap-3">
+                      Criar conta grátis
+                    </Link>
+                  </div>
+                )}
+
+                <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2">
                   <button
                     type="button"
                     disabled={mode === "loading"}
@@ -261,118 +521,156 @@ export function EnemLanding() {
                     Ver gabarito oficial do Inep
                   </a>
                 </div>
+
                 <p className="mt-2 text-xs leading-relaxed text-[var(--enem-muted)]">
                   A correção pelo gabarito acontece na prática, com conta gratuita.
                 </p>
               </section>
-
-              <section aria-labelledby="home-progress-title" className="enem-card px-5 py-4">
-                <h2 id="home-progress-title" className="text-sm font-semibold">
-                  Progresso por área (Acesso Gratuito)
-                </h2>
-                <ul className="mt-2.5 flex flex-wrap gap-2 text-xs font-semibold text-[var(--apple-green)]">
-                  {areas.map(({ name }) => (
-                    <li key={name} className="rounded-full bg-[var(--apple-green-tint)] px-3 py-1">
-                      {name}
-                    </li>
-                  ))}
-                </ul>
-                <p className="mt-2.5 text-xs text-[var(--enem-muted)]">
-                  Os acertos por área aparecem depois que você pratica.
-                </p>
-              </section>
-
-              <aside className="enem-card-highlight p-5 sm:p-6">
-                <div className="flex items-center justify-between gap-3">
-                  <h2 className="font-display text-lg font-semibold">
-                    Caderno de Erros — Focli Plus
-                  </h2>
-                  <span
-                    className="shrink-0 rounded-full bg-[var(--apple-indigo-tint)] px-2.5 py-0.5 text-[0.6875rem] font-semibold text-[var(--apple-indigo-text)]"
-                    aria-hidden
-                  >
-                    Plus
-                  </span>
-                </div>
-                <p className="mt-3 text-sm leading-relaxed">
-                  Caderno de Erros no Focli Plus • R$ 19,90/mês, R$ 49,90 trimestral ou R$ 149,90
-                  anual (Pix, liberação imediata)
-                </p>
-                <p className="mt-2 text-sm leading-relaxed text-[var(--enem-muted)]">
-                  Caderno de Erros automático no Plus: salve as questões erradas e revise com novas
-                  tentativas.
-                </p>
-                <button
-                  type="button"
-                  disabled={mode === "loading"}
-                  onClick={() => openStudy("/premium")}
-                  className="enem-link mt-2 inline-flex min-h-11 items-center text-sm font-semibold"
-                >
-                  Conhecer o Plus
-                </button>
-              </aside>
             </div>
           </section>
 
+          {/* ── 02. SCROLL NARRATIVE DRIVEN BY <stack-to-five> ──────────── */}
           <section
+            ref={narrativeRef}
             id="como-funciona"
             aria-labelledby="how-title"
-            className="scroll-mt-20 border-t border-[var(--enem-line)] py-12 sm:py-16"
+            className="scroll-mt-24 py-12 sm:py-16 lg:py-24"
           >
-            <p className="enem-kicker">Sua rotina de estudo</p>
-            <h2
-              id="how-title"
-              className="mt-2.5 font-display text-[clamp(1.75rem,3.6vw,2.4rem)] font-semibold tracking-[-0.032em]"
-            >
-              Pratique. Entenda. Tente de novo.
-            </h2>
-            <ol className="mt-7 grid gap-4 md:grid-cols-3">
-              {steps.map(({ number, title, copy }) => (
-                <li key={number} className="enem-card p-5 sm:p-6">
-                  <span
-                    className="inline-flex size-8 items-center justify-center rounded-full bg-[var(--apple-blue-tint)] font-mono text-xs font-bold text-[var(--apple-blue-text)]"
-                    aria-hidden
+            <div className="mx-auto max-w-3xl text-center">
+              <h2
+                id="how-title"
+                className="font-display text-[clamp(2rem,4.4vw,3.35rem)] leading-[1.06] font-bold tracking-[-0.038em] text-balance"
+              >
+                Da pilha ao foco,{" "}
+                <span className="font-authorial font-normal italic text-[var(--apple-blue-text)]">
+                  sem atrito.
+                </span>
+              </h2>
+              <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-[var(--enem-muted)] sm:text-base">
+                Role para ver a pilha de apostilas virar 5 cartões claros — exatamente o recorte da
+                sua missão diária.
+              </p>
+            </div>
+
+            {/* Mobile: sticky compact 3D stage above the 3 narrative beats */}
+            <div className="mt-8 lg:hidden">
+              <div className="sticky top-[5.25rem] z-10 py-2">
+                <StackToFive
+                  stageRef={narrativeRef}
+                  stopBeforeId="planos"
+                  viewport="mobile"
+                  onProgress={(p) => setActiveChapter(p < 0.34 ? 0 : p < 0.72 ? 1 : 2)}
+                />
+              </div>
+              <ol className="relative z-20 mt-4 space-y-4">
+                {NARRATIVE_STEPS.map((step, index) => (
+                  <li
+                    key={step.number}
+                    className={`enem-card p-5 transition-colors duration-200 ${
+                      activeChapter === index ? "ring-1 ring-[var(--apple-blue)]/40" : ""
+                    }`}
                   >
-                    {number}
-                  </span>
-                  <h3 className="mt-4 font-display text-lg font-semibold sm:text-xl">{title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[var(--enem-muted)]">{copy}</p>
-                </li>
-              ))}
-            </ol>
+                    <p className="font-mono text-[0.7rem] font-bold tracking-[0.06em] text-[var(--apple-blue-text)] uppercase">
+                      {step.number} · {step.chapter}
+                    </p>
+                    <h3 className="mt-1.5 font-display text-xl font-semibold tracking-[-0.025em]">
+                      {step.title}
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-[var(--enem-muted)]">
+                      {step.copy}
+                    </p>
+                  </li>
+                ))}
+              </ol>
+            </div>
+
+            {/* Desktop: pinned center <StackToFive> with alternating Left -> Right -> Left narrative beats */}
+            <div className="relative mt-14 hidden lg:block">
+              <div className="pointer-events-none sticky top-[16vh] z-10 flex justify-center">
+                <StackToFive
+                  stageRef={narrativeRef}
+                  stopBeforeId="planos"
+                  viewport="desktop"
+                  onProgress={(p) => setActiveChapter(p < 0.34 ? 0 : p < 0.72 ? 1 : 2)}
+                />
+              </div>
+
+              <ol className="relative z-20 -mt-[430px] space-y-44 pb-20">
+                {NARRATIVE_STEPS.map((step, index) => {
+                  const isActive = activeChapter === index;
+                  return (
+                    <li
+                      key={step.number}
+                      className="grid grid-cols-[minmax(0,1fr)_minmax(340px,460px)_minmax(0,1fr)] items-center gap-8"
+                    >
+                      {step.side === "left" ? (
+                        <>
+                          <article
+                            className={`enem-card p-6 transition-all duration-300 ${
+                              isActive ? "ring-1 ring-[var(--apple-blue)]/45" : "opacity-85"
+                            }`}
+                          >
+                            <p className="font-mono text-[0.72rem] font-bold tracking-[0.06em] text-[var(--apple-blue-text)] uppercase">
+                              {step.number} · {step.chapter}
+                            </p>
+                            <h3 className="mt-2 font-display text-[1.4rem] leading-[1.15] font-semibold tracking-[-0.028em]">
+                              {step.title}
+                            </h3>
+                            <p className="mt-2.5 text-sm leading-relaxed text-[var(--enem-muted)]">
+                              {step.copy}
+                            </p>
+                          </article>
+                          <div aria-hidden />
+                          <div aria-hidden />
+                        </>
+                      ) : (
+                        <>
+                          <div aria-hidden />
+                          <div aria-hidden />
+                          <article
+                            className={`enem-card p-6 transition-all duration-300 ${
+                              isActive ? "ring-1 ring-[var(--apple-blue)]/45" : "opacity-85"
+                            }`}
+                          >
+                            <p className="font-mono text-[0.72rem] font-bold tracking-[0.06em] text-[var(--apple-blue-text)] uppercase">
+                              {step.number} · {step.chapter}
+                            </p>
+                            <h3 className="mt-2 font-display text-[1.4rem] leading-[1.15] font-semibold tracking-[-0.028em]">
+                              {step.title}
+                            </h3>
+                            <p className="mt-2.5 text-sm leading-relaxed text-[var(--enem-muted)]">
+                              {step.copy}
+                            </p>
+                          </article>
+                        </>
+                      )}
+                    </li>
+                  );
+                })}
+              </ol>
+            </div>
           </section>
 
-          <section
-            className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-y border-[var(--enem-line)] py-5 sm:py-6"
-            aria-label="Aplicações do ENEM disponíveis"
-          >
-            <p className="enem-kicker">Direto das provas do Inep</p>
-            <ul className="flex flex-wrap gap-2 text-xs font-semibold text-foreground sm:gap-2.5">
-              {["Regular", "Digital", "PPL", "2ª aplicação"].map((name) => (
-                <li key={name} className="rounded-full bg-[var(--apple-fill)] px-3 py-1.5">
-                  {name}
-                </li>
-              ))}
-            </ul>
-          </section>
-
+          {/* ── 03. THE 4 REAL COLORED ENEM WORKBOOKS (CLICKABLE) ───────── */}
           <section
             id="questoes"
             aria-labelledby="bank-title"
-            className="scroll-mt-20 py-12 sm:py-16"
+            className="scroll-mt-24 py-12 sm:py-16 lg:py-20"
           >
             <div className="flex flex-wrap items-end justify-between gap-5">
               <div className="max-w-2xl">
-                <p className="enem-kicker">As quatro áreas do ENEM</p>
                 <h2
                   id="bank-title"
-                  className="mt-2.5 font-display text-[clamp(1.75rem,3.6vw,2.4rem)] font-semibold tracking-[-0.032em]"
+                  className="font-display text-[clamp(1.9rem,3.8vw,2.85rem)] leading-[1.08] font-bold tracking-[-0.036em]"
                 >
-                  Escolha o que praticar.
+                  Escolha a apostila de{" "}
+                  <span className="font-authorial font-normal italic text-[var(--apple-blue-text)]">
+                    hoje
+                  </span>
                 </h2>
-                <p className="mt-3 max-w-xl leading-relaxed text-[var(--enem-muted)]">
-                  3.100+ questões, com links para a prova e o gabarito do Inep. Alguns enunciados
-                  ficam no PDF oficial e parte do banco tem resolução comentada.
+                <p className="mt-3 max-w-xl text-sm leading-relaxed text-[var(--enem-muted)] sm:text-base">
+                  As quatro áreas do ENEM na mesma paleta das apostilas. Toque na matéria para abrir
+                  direto o banco oficial com filtros e gabarito do Inep.
                 </p>
               </div>
               <button
@@ -384,113 +682,185 @@ export function EnemLanding() {
                 Ver banco de questões <ArrowRight size={16} strokeWidth={1.75} aria-hidden />
               </button>
             </div>
-            <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {areas.map(({ name, subjects, icon: Icon, tint }) => (
-                <article key={name} className="enem-card p-5 sm:p-6">
-                  <span
-                    className={`grid size-11 place-items-center rounded-[13px] ${tint}`}
-                    aria-hidden
-                  >
-                    <Icon size={22} strokeWidth={1.75} />
+
+            <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {WORKBOOKS.map((book) => (
+                <Link
+                  key={book.name}
+                  to="/questoes"
+                  search={{ area: book.name }}
+                  onClick={() => {
+                    if (mode === "none") startGuest({ origin: "/" });
+                  }}
+                  style={{
+                    background: book.bg,
+                    ["--book-accent" as string]: book.accent,
+                  }}
+                  className={`focli-workbook group ${book.textClass}`}
+                >
+                  <div>
+                    <span
+                      className={`inline-flex rounded-full px-2.5 py-0.5 font-mono text-[0.6875rem] font-bold tracking-[0.06em] uppercase ${book.tagClass}`}
+                    >
+                      {book.day}
+                    </span>
+                    <h3 className="mt-3.5 font-display text-[1.35rem] leading-[1.15] font-bold tracking-[-0.025em]">
+                      {book.name}
+                    </h3>
+                    <p className={`mt-2 text-sm leading-relaxed ${book.subClass}`}>
+                      {book.subjects}
+                    </p>
+                  </div>
+
+                  <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold">
+                    Abrir banco
+                    <ArrowRight
+                      size={15}
+                      strokeWidth={2.2}
+                      className="transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transform-none"
+                      aria-hidden
+                    />
                   </span>
-                  <h3 className="mt-4 text-[1.0625rem] font-semibold tracking-[-0.015em]">
-                    {name}
-                  </h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-[var(--enem-muted)]">
-                    {subjects}
-                  </p>
-                </article>
+                </Link>
               ))}
             </div>
           </section>
 
+          {/* ── 04. PLANS (stop-before="#planos" parks the canvas above here) */}
           <section
             id="planos"
             aria-labelledby="plans-title"
-            className="scroll-mt-20 border-t border-[var(--enem-line)] py-12 sm:py-16"
+            className="scroll-mt-24 py-12 sm:py-16 lg:py-20"
           >
-            <p className="enem-kicker">Gratuito e Plus</p>
-            <h2
-              id="plans-title"
-              className="mt-2.5 font-display text-[clamp(1.75rem,3.6vw,2.4rem)] font-semibold tracking-[-0.032em]"
-            >
-              Pratique no seu ritmo.
-            </h2>
-            <div className="mt-7 grid gap-5 md:grid-cols-2">
+            <div className="max-w-2xl">
+              <h2
+                id="plans-title"
+                className="font-display text-[clamp(1.9rem,3.8vw,2.85rem)] leading-[1.08] font-bold tracking-[-0.036em] text-balance"
+              >
+                Comece grátis. Vire{" "}
+                <span className="font-authorial font-normal italic text-[var(--apple-blue-text)]">
+                  Plus
+                </span>{" "}
+                quando quiser acelerar.
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-[var(--enem-muted)] sm:text-base">
+                O plano gratuito garante 5 questões oficiais todos os dias. O Focli Plus destrava
+                prática ilimitada, comentários disponíveis e o Caderno de Erros.
+              </p>
+            </div>
+
+            <div className="mt-8 grid gap-5 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)]">
               <article className="enem-card flex flex-col p-6 sm:p-8">
-                <h3 className="font-display text-2xl font-semibold">Gratuito</h3>
+                <div className="flex items-baseline justify-between gap-3">
+                  <h3 className="font-display text-2xl font-bold tracking-[-0.025em]">Gratuito</h3>
+                  <span className="font-mono text-xs font-semibold text-[var(--enem-muted)]">
+                    Conta gratuita
+                  </span>
+                </div>
                 <p className="mt-2 text-sm leading-relaxed text-[var(--enem-muted)]">
-                  Uma missão curta por dia para criar sua rotina.
+                  5 questões oficiais por dia na sua conta gratuita.
                 </p>
+
                 <ul className="my-6 flex-1 space-y-3 text-sm">
-                  {freeFeatures.map((item) => (
-                    <li key={item} className="flex items-start gap-3">
+                  {FREE_FEATURES.map((item) => (
+                    <li key={item} className="flex items-start gap-2.5">
                       <Check
-                        size={17}
-                        strokeWidth={2}
-                        className="mt-0.5 shrink-0 text-[var(--apple-green)]"
+                        size={16}
+                        strokeWidth={2.25}
+                        className="mt-0.5 shrink-0 text-[var(--apple-green-text)]"
                         aria-hidden
                       />
-                      {item}
+                      <span>{item}</span>
                     </li>
                   ))}
+                  <li className="flex items-start gap-2.5 rounded-xl bg-[var(--apple-fill)] px-3 py-2.5 text-xs text-[var(--enem-muted)]">
+                    <Lock size={14} strokeWidth={2} className="mt-0.5 shrink-0" aria-hidden />
+                    <span>
+                      <strong className="font-semibold text-foreground">Caderno de Erros</strong> é
+                      recurso exclusivo do Focli Plus.
+                    </span>
+                  </li>
                 </ul>
+
                 <button
                   type="button"
                   disabled={mode === "loading"}
                   onClick={() => openStudy("/hoje")}
-                  className="enem-button enem-button-secondary"
+                  className="enem-button enem-button-secondary w-full sm:w-auto"
                 >
                   Praticar grátis <ArrowRight size={16} strokeWidth={1.75} aria-hidden />
                 </button>
               </article>
-              <article className="enem-card-highlight flex flex-col p-6 sm:p-8">
-                <h3 className="font-display text-2xl font-semibold">Focli Plus</h3>
+
+              <article className="focli-plus-card flex flex-col p-6 sm:p-8">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="font-display text-2xl font-bold tracking-[-0.025em]">
+                    Focli Plus
+                  </h3>
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--apple-blue-tint)] px-3 py-1 text-xs font-semibold text-[var(--apple-blue-text)]">
+                    <Lock size={12} strokeWidth={2.2} aria-hidden />
+                    Exclusivo Plus · Caderno de Erros
+                  </span>
+                </div>
+
                 <p className="mt-2 text-sm leading-relaxed text-[var(--enem-muted)]">
-                  Mais tentativas e um lugar para revisar suas dificuldades.
+                  Prática ilimitada, comentários disponíveis e Caderno de Erros automático no Plus.
                 </p>
+
+                <p className="mt-4 font-display text-base font-semibold text-foreground">
+                  R$ 19,90/mês, R$ 49,90 trimestral ou R$ 149,90 anual
+                </p>
+
                 <ul className="my-6 flex-1 space-y-3 text-sm">
-                  {plusFeatures.map((item) => (
-                    <li key={item} className="flex items-start gap-3">
+                  {PLUS_FEATURES.map((item) => (
+                    <li key={item} className="flex items-start gap-2.5">
                       <Check
-                        size={17}
-                        strokeWidth={2}
-                        className="mt-0.5 shrink-0 text-[var(--apple-indigo-text)]"
+                        size={16}
+                        strokeWidth={2.25}
+                        className="mt-0.5 shrink-0 text-[var(--apple-blue-text)]"
                         aria-hidden
                       />
-                      {item}
+                      <span>{item}</span>
                     </li>
                   ))}
                 </ul>
+
                 <button
                   type="button"
                   disabled={mode === "loading"}
                   onClick={() => openStudy("/premium")}
-                  className="enem-button"
+                  className="enem-button focli-hero-cta w-full sm:w-auto"
                 >
                   Conhecer o Plus <ArrowRight size={16} strokeWidth={1.75} aria-hidden />
                 </button>
+
                 <p className="mt-3 text-xs leading-relaxed text-[var(--enem-muted)]">
-                  O Plus usa sua assinatura ativa do Focli. R$ 19,90/mês, R$ 49,90 trimestral ou R$
-                  149,90 anual.
+                  Pix com liberação imediata ou cartão. O Plus fica ligado à sua conta do Focli.
                 </p>
               </article>
             </div>
           </section>
 
+          {/* ── 05. COMPACT FAQ (NO REPEATED EYEBROW, JSON-LD INTACT) ───── */}
           <section
             aria-labelledby="faq-title"
-            className="grid gap-6 border-t border-[var(--enem-line)] py-12 sm:py-16 lg:grid-cols-[0.7fr_1.3fr] lg:gap-14"
+            className="grid gap-6 py-12 sm:py-16 lg:grid-cols-[0.72fr_1.28fr] lg:gap-14"
           >
             <div>
-              <p className="enem-kicker">Antes da primeira questão</p>
               <h2
                 id="faq-title"
-                className="mt-2.5 font-display text-[clamp(1.75rem,3.6vw,2.4rem)] font-semibold tracking-[-0.032em]"
+                className="font-display text-[clamp(1.75rem,3.4vw,2.45rem)] leading-[1.08] font-bold tracking-[-0.034em]"
               >
-                Perguntas frequentes.
+                Antes de{" "}
+                <span className="font-authorial font-normal italic text-[var(--apple-blue-text)]">
+                  começar
+                </span>
               </h2>
+              <p className="mt-3 max-w-xs text-sm leading-relaxed text-[var(--enem-muted)]">
+                Respostas diretas sobre a conta gratuita, o banco oficial do Inep e o Focli Plus.
+              </p>
             </div>
+
             <div className="enem-card divide-y divide-[var(--enem-line)] px-5 sm:px-6">
               {HOME_FAQ.map(([question, answer]) => (
                 <details key={question} className="group">
@@ -499,7 +869,7 @@ export function EnemLanding() {
                     <ChevronDown
                       size={18}
                       strokeWidth={1.75}
-                      className="shrink-0 text-[var(--enem-muted)] transition-transform duration-200 group-open:rotate-180"
+                      className="shrink-0 text-[var(--enem-muted)] transition-transform duration-200 group-open:rotate-180 motion-reduce:transition-none"
                       aria-hidden
                     />
                   </summary>
@@ -512,7 +882,7 @@ export function EnemLanding() {
           </section>
         </main>
 
-        <footer className="flex flex-wrap items-center justify-between gap-4 border-t border-[var(--enem-line)] py-7 text-xs text-[var(--enem-muted)]">
+        <footer className="flex flex-wrap items-center justify-between gap-4 border-t border-[var(--enem-line)] py-8 text-xs text-[var(--enem-muted)]">
           <p>© 2026 Focli · Um pouco de ENEM todo dia.</p>
           <nav aria-label="Mais sobre o Focli" className="flex flex-wrap gap-x-5">
             <Link
