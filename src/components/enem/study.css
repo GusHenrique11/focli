@@ -209,7 +209,7 @@
 }
 
 .enem-input::placeholder {
-  color: var(--apple-label-tertiary);
+  color: var(--apple-label-secondary);
   opacity: 1;
 }
 
