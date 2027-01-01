@@ -17,7 +17,6 @@ import { PracticeProvider } from "@/components/enem/PracticeContext";
 import { AppSubNav } from "@/components/site/AppSubNav";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { useVolta } from "@/lib/volta-store";
-import "@/components/enem/study.css";
 
 export const Route = createFileRoute("/_volta")({
   staticData: { sitemap: false },

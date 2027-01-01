@@ -2,11 +2,12 @@ import { useQuery } from "@tanstack/react-query";
 import { progressForMission } from "@/lib/enem/mission";
 import { useEnemMission, useEnemQuestionsByIds } from "@/lib/enem/use-enem-catalog";
 import { Link } from "@tanstack/react-router";
-import { Check, X } from "lucide-react";
+import { Check, Lock, X } from "lucide-react";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { summarizeErrors } from "@/lib/enem/attempts";
 import type { BankView } from "@/lib/enem/bank-view";
 import {
+  areaAccent,
   isStyleQuestion,
   origin,
   type Filters,
@@ -269,7 +270,7 @@ export function Quiz({
                           ? "es"
                           : undefined
                     }
-                    className="max-w-[65ch] rounded-r-2xl border-l-[3px] border-[var(--apple-blue)] bg-[var(--apple-fill)] py-3 pl-4 pr-4 font-[var(--font-editorial)] leading-relaxed"
+                    className="max-w-[65ch] rounded-r-2xl border-l-[3px] border-[var(--apple-blue)] bg-[var(--apple-fill)] py-3.5 pl-4 pr-4 font-editorial text-[0.98rem] leading-relaxed"
                   >
                     {question.passage}
                   </p>
@@ -291,13 +292,24 @@ export function Quiz({
               </div>
             )}
             {source !== "account" && (
-              <section className="space-y-3" aria-label="Correção com conta gratuita">
-                <p>
+              <section
+                className="space-y-3 rounded-2xl border border-[var(--apple-blue)]/25 bg-[var(--apple-blue-tint)] p-4 sm:p-5"
+                aria-label="Correção com conta gratuita"
+              >
+                <p className="inline-flex items-center gap-1.5 font-mono text-[0.72rem] font-semibold text-[var(--apple-blue-text)]">
+                  <Lock size={13} strokeWidth={2.2} aria-hidden />
+                  Conta gratuita necessária para responder
+                </p>
+                <p className="text-sm leading-relaxed text-foreground">
                   Entre ou crie uma conta gratuita para marcar a alternativa e verificar sua
                   resposta.
                 </p>
                 <div className="flex flex-wrap gap-3">
-                  <Link to="/cadastro" search={{ next: authNext }} className="enem-button">
+                  <Link
+                    to="/cadastro"
+                    search={{ next: authNext }}
+                    className="enem-button focli-hero-cta"
+                  >
                     Criar conta gratuita
                   </Link>
                   <Link
@@ -329,7 +341,9 @@ export function Quiz({
                   <label
                     key={option}
                     data-state={state}
-                    className="enem-option flex min-h-12 flex-wrap items-center gap-2.5 px-3 py-2.5 has-[input:enabled]:cursor-pointer has-[input:focus-visible]:outline has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-offset-2 has-[input:focus-visible]:outline-[var(--enem-blue)]"
+                    className={`enem-option flex min-h-12 flex-wrap items-center gap-2.5 px-3 py-2.5 has-[input:enabled]:cursor-pointer has-[input:focus-visible]:outline has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-offset-2 has-[input:focus-visible]:outline-[var(--enem-blue)] ${
+                      state === "correct" ? "focli-option-pop" : ""
+                    }`}
                   >
                     <input
                       type="radio"
@@ -338,12 +352,30 @@ export function Quiz({
                       onChange={() => setSelected(index)}
                       className="size-4 shrink-0"
                     />
-                    <span className="grid size-7 shrink-0 place-items-center rounded-full bg-[var(--apple-fill)] text-xs font-bold">
-                      {String.fromCharCode(65 + index)}
-                    </span>
+                    {state === "correct" ? (
+                      <span
+                        className="grid size-7 shrink-0 place-items-center rounded-full bg-[var(--apple-green)] text-white"
+                        aria-hidden
+                      >
+                        <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden>
+                          <path
+                            d="M4.5 10.5L8.3 14.2L15.8 6.2"
+                            stroke="currentColor"
+                            strokeWidth="2.6"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            className="focli-check-path"
+                          />
+                        </svg>
+                      </span>
+                    ) : (
+                      <span className="grid size-7 shrink-0 place-items-center rounded-full bg-[var(--apple-fill)] text-xs font-bold">
+                        {String.fromCharCode(65 + index)}
+                      </span>
+                    )}
                     <span className="min-w-0 flex-1">{option}</span>
                     {state === "correct" && (
-                      <span className="inline-flex w-fit items-center gap-1 rounded-full bg-[var(--apple-green-tint)] px-2.5 py-1 text-xs font-semibold text-[var(--apple-green)]">
+                      <span className="inline-flex w-fit items-center gap-1 rounded-full bg-[var(--apple-green-tint)] px-2.5 py-1 text-xs font-semibold text-[var(--apple-green-text)]">
                         <Check size={14} strokeWidth={2.25} aria-hidden /> Gabarito
                       </span>
                     )}
@@ -409,8 +441,16 @@ export function Quiz({
           )}
         </div>
         <aside className="min-w-0 space-y-4">
-          <section className="enem-card space-y-3 p-5">
-            <p className="enem-kicker">
+          <section
+            className="enem-card space-y-3 border-l-[3px] p-5"
+            style={{ borderLeftColor: areaAccent(question.area) }}
+          >
+            <p className="inline-flex items-center gap-2 font-mono text-[0.72rem] font-semibold text-[var(--enem-muted)]">
+              <span
+                className="size-2 shrink-0 rounded-full"
+                style={{ backgroundColor: areaAccent(question.area) }}
+                aria-hidden
+              />
               {isStyleQuestion(question) ? "Questão inédita estilo ENEM" : "Questão oficial"}
             </p>
             <h2 className="font-display text-xl font-semibold">Sobre esta questão</h2>
@@ -476,17 +516,51 @@ function DailyLimitPaywall({
   }, [userType]);
   return (
     <div className="enem-study-grid">
-      <section className="enem-card space-y-4 p-6 sm:p-8">
-        <h2 className="font-display text-2xl font-semibold sm:text-3xl">
+      <section className="focli-plus-card space-y-5 p-6 sm:p-8">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p className="font-authorial text-[1.85rem] leading-none italic text-[var(--apple-blue-text)]">
+            5 de 5 hoje.
+          </p>
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--apple-green-tint)] px-3 py-1 font-mono text-xs font-bold text-[var(--apple-green-text)]">
+            <Check size={13} strokeWidth={2.75} aria-hidden />
+            Meta gratuita concluída
+          </span>
+        </div>
+        <h2 className="font-display text-2xl font-bold tracking-[-0.03em] sm:text-[2rem] sm:leading-[1.12]">
           Você completou as 5 questões grátis de hoje.
         </h2>
-        <p className="max-w-xl leading-relaxed text-[var(--enem-muted)]">
+        <p className="max-w-xl text-sm leading-relaxed text-[var(--enem-muted)] sm:text-base">
           O plano gratuito inclui 5 questões grátis por dia. No Plus, a prática no banco disponível
           é ilimitada, com comentários disponíveis e o Caderno de Erros.
         </p>
-        <Link to="/premium" search={{ origem: "daily_limit" }} className="enem-button">
-          Conhecer o Focli Plus
-        </Link>
+        <ul aria-label="Incluído no Focli Plus" className="flex flex-wrap gap-2">
+          <li className="focli-fact-chip">
+            <span className="size-1.5 rounded-full bg-[var(--apple-blue)]" aria-hidden />
+            Prática ilimitada no banco
+          </li>
+          <li className="focli-fact-chip">
+            <Lock
+              size={12}
+              strokeWidth={2.2}
+              className="text-[var(--apple-blue-text)]"
+              aria-hidden
+            />
+            Caderno de Erros · Exclusivo Plus
+          </li>
+          <li className="focli-fact-chip">
+            <span className="size-1.5 rounded-full bg-[var(--apple-blue)]" aria-hidden />
+            Explicação passo a passo das questões
+          </li>
+        </ul>
+        <div className="flex flex-wrap items-center gap-3 pt-1">
+          <Link
+            to="/premium"
+            search={{ origem: "daily_limit" }}
+            className="enem-button focli-hero-cta"
+          >
+            Conhecer o Focli Plus
+          </Link>
+        </div>
       </section>
       <aside className="min-w-0 space-y-4">
         {extra}

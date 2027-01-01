@@ -9,7 +9,7 @@ import {
   assuntosHubStructuredData,
   type AssuntoHubData,
 } from "@/lib/assuntos/types";
-import { AREAS, type Area } from "@/lib/enem/catalog";
+import { AREAS, areaAccent, type Area } from "@/lib/enem/catalog";
 import { pageSeo } from "@/lib/seo";
 
 const TITLE = "Assuntos do ENEM por matéria (piloto curado) — Focli";
@@ -98,9 +98,9 @@ function AssuntosHubPage() {
         className="mx-auto w-full max-w-5xl space-y-8 px-4 pb-16 pt-6 sm:px-6 sm:pt-10"
       >
         <nav aria-label="Navegação estrutural" className="text-sm text-[var(--enem-muted)]">
-          <ol className="flex flex-wrap items-center gap-2">
+          <ol className="flex flex-wrap items-center gap-x-2 gap-y-0">
             <li>
-              <Link to="/" className="enem-link font-semibold">
+              <Link to="/" className="enem-link inline-flex min-h-11 items-center font-semibold">
                 Focli
               </Link>
             </li>
@@ -112,8 +112,11 @@ function AssuntosHubPage() {
         </nav>
 
         <header className="space-y-3">
-          <p className="enem-kicker">Piloto editorial · {data.totalTopics} guias revisados</p>
-          <h1 className="font-display text-[clamp(1.85rem,4vw,2.75rem)] leading-[1.12] font-semibold tracking-[-0.04em]">
+          <p className="focli-fact-chip">
+            <span className="size-1.5 rounded-full bg-[var(--apple-blue)]" aria-hidden />
+            Piloto editorial · {data.totalTopics} guias revisados
+          </p>
+          <h1 className="font-display text-[clamp(2rem,4.4vw,3rem)] leading-[1.08] font-bold tracking-[-0.04em]">
             Assuntos do ENEM por matéria
           </h1>
           <p className="max-w-3xl text-base leading-relaxed text-[var(--enem-muted)]">
@@ -141,10 +144,18 @@ function AssuntosHubPage() {
                 <Link
                   to="/assuntos/materia/$materia"
                   params={{ materia: subject.subjectSlug }}
-                  className="enem-card enem-hub-card flex h-full flex-col gap-2 p-4 sm:p-5"
+                  className="enem-card enem-hub-card flex h-full flex-col gap-2 border-t-[3px] p-4 sm:p-5"
+                  style={{ borderTopColor: areaAccent(subject.area) }}
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <Chip>{subject.area}</Chip>
+                    <Chip>
+                      <span
+                        className="size-2 shrink-0 rounded-full"
+                        style={{ backgroundColor: areaAccent(subject.area) }}
+                        aria-hidden
+                      />
+                      {subject.area}
+                    </Chip>
                     <span className="text-xs font-semibold text-[var(--enem-muted)]">
                       {subject.count} {subject.count === 1 ? "guia" : "guias"} · {subject.day}º dia
                     </span>

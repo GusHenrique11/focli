@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { Chip } from "@/components/enem/ui";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { getAssuntoSubjectPage } from "@/lib/assuntos.functions";
+import { areaAccent } from "@/lib/enem/catalog";
 import {
   assuntoSubjectPath,
   assuntoSubjectStructuredData,
@@ -49,6 +50,7 @@ function subjectHead(data: AssuntoSubjectPageData) {
 function AssuntoSubjectPage() {
   const data = Route.useLoaderData();
   const { subject } = data;
+  const accent = areaAccent(subject.area);
   return (
     <div className="enem-shell min-h-dvh">
       <SiteHeader />
@@ -58,15 +60,18 @@ function AssuntoSubjectPage() {
         className="mx-auto w-full max-w-5xl space-y-8 px-4 pb-16 pt-6 sm:px-6 sm:pt-10"
       >
         <nav aria-label="Navegação estrutural" className="text-sm text-[var(--enem-muted)]">
-          <ol className="flex flex-wrap items-center gap-2">
+          <ol className="flex flex-wrap items-center gap-x-2 gap-y-0">
             <li>
-              <Link to="/" className="enem-link font-semibold">
+              <Link to="/" className="enem-link inline-flex min-h-11 items-center font-semibold">
                 Focli
               </Link>
             </li>
             <li aria-hidden>/</li>
             <li>
-              <Link to="/assuntos" className="enem-link font-semibold">
+              <Link
+                to="/assuntos"
+                className="enem-link inline-flex min-h-11 items-center font-semibold"
+              >
                 Assuntos do ENEM
               </Link>
             </li>
@@ -77,22 +82,38 @@ function AssuntoSubjectPage() {
           </ol>
         </nav>
 
-        <header className="space-y-3">
-          <div className="flex flex-wrap items-center gap-2">
-            <Chip>{subject.area}</Chip>
-            <span className="text-xs font-semibold text-[var(--enem-muted)]">
-              {subject.count} {subject.count === 1 ? "guia revisado" : "guias revisados"} ·{" "}
+        <header
+          className="enem-card space-y-4 border-t-[4px] p-6 sm:p-8"
+          style={{ borderTopColor: accent }}
+        >
+          <div className="flex flex-wrap items-center gap-2.5">
+            <Chip>
+              <span
+                className="size-2 shrink-0 rounded-full"
+                style={{ backgroundColor: accent }}
+                aria-hidden
+              />
+              {subject.area}
+            </Chip>
+            <span className="font-authorial text-lg italic leading-none text-[var(--apple-blue-text)]">
               {subject.day}º dia do ENEM
             </span>
+            <span className="text-xs font-semibold text-[var(--enem-muted)]">
+              {subject.count} {subject.count === 1 ? "guia revisado" : "guias revisados"}
+            </span>
           </div>
-          <h1 className="font-display text-[clamp(1.85rem,4vw,2.6rem)] leading-[1.12] font-semibold tracking-[-0.04em]">
+          <h1 className="font-display text-[clamp(2rem,4.4vw,3rem)] leading-[1.08] font-bold tracking-[-0.04em]">
             {subject.subject} no ENEM
           </h1>
           <p className="max-w-3xl text-base leading-relaxed text-[var(--enem-muted)]">
             {subject.summary}
           </p>
           <div className="flex flex-wrap gap-3 pt-1">
-            <Link to="/questoes" search={{ area: subject.area }} className="enem-button">
+            <Link
+              to="/questoes"
+              search={{ area: subject.area }}
+              className="enem-button focli-hero-cta"
+            >
               Praticar questões de {subject.area} <ArrowRight size={16} aria-hidden />
             </Link>
             <Link to="/assuntos" className="enem-button enem-button-secondary">
@@ -105,8 +126,10 @@ function AssuntoSubjectPage() {
           {data.clusters.map((cluster) => (
             <section key={cluster.eixo} className="space-y-3">
               <div className="space-y-1">
-                <p className="enem-kicker">{cluster.competency}</p>
-                <h2 className="font-display text-2xl font-semibold tracking-[-0.03em]">
+                <p className="font-mono text-[0.72rem] font-semibold tracking-[0.04em] text-[var(--enem-muted)]">
+                  {cluster.competency}
+                </p>
+                <h2 className="font-display text-2xl font-bold tracking-[-0.03em]">
                   {cluster.eixo}
                 </h2>
                 <p className="text-sm leading-relaxed text-[var(--enem-muted)]">
@@ -119,9 +142,10 @@ function AssuntoSubjectPage() {
                     <Link
                       to="/assuntos/$slug"
                       params={{ slug: topic.slug }}
-                      className="enem-card enem-hub-card flex h-full flex-col gap-1.5 p-4"
+                      className="enem-card enem-hub-card flex h-full flex-col gap-1.5 border-l-[3px] p-5"
+                      style={{ borderLeftColor: accent }}
                     >
-                      <span className="font-display text-base font-semibold tracking-[-0.02em]">
+                      <span className="font-display text-base font-bold tracking-[-0.02em]">
                         {topic.name}
                       </span>
                       <span className="text-sm leading-relaxed text-[var(--enem-muted)]">

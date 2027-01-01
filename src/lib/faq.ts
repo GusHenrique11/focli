@@ -3,7 +3,7 @@
 export const HOME_FAQ: [string, string][] = [
   [
     "O que posso fazer de graça?",
-    "No plano gratuito, você pode responder até 5 questões por dia e ver o gabarito após responder. Para contas, o dia segue o horário de Fortaleza; no modo visitante, segue o horário local do navegador.",
+    "No plano gratuito, você pode responder até 5 questões por dia com conta gratuita e ver o gabarito após responder. O limite diário segue o horário de Fortaleza.",
   ],
   [
     "O que o Focli Plus libera?",
@@ -19,10 +19,6 @@ export const HOME_FAQ: [string, string][] = [
   ],
   [
     "Preciso de uma conta para experimentar? Meu progresso fica salvo?",
-    "Você pode explorar como visitante. Nesse modo, suas respostas ficam apenas neste navegador. Com uma conta, as novas respostas são salvas no histórico da conta para acesso em outros aparelhos. O progresso de visitante não é transferido automaticamente para a conta.",
-  ],
-  [
-    "O Focli corrige redação do ENEM?",
-    "A prática do Focli é voltada às questões objetivas do ENEM. Esta versão não oferece envio nem correção de redação.",
+    "Você pode explorar o site como visitante para conhecer o banco de questões e os materiais. Para responder às questões, conferir o gabarito e salvar seu progresso em qualquer aparelho, é preciso criar uma conta grátis.",
   ],
 ];

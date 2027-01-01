@@ -3,13 +3,14 @@ import type { OptionReasons } from "@/lib/enem/option-feedback.server";
 import { Link } from "@tanstack/react-router";
 import { trackEvent } from "@/lib/analytics";
 import { usePractice } from "./PracticeContext";
-import { Check, NotebookPen, Search, X } from "lucide-react";
+import { Check, Lock, NotebookPen, Search, X } from "lucide-react";
 import { useEffect, useRef, type ReactNode } from "react";
 import { useEnemQuestionsByIds } from "@/lib/enem/use-enem-catalog";
 import {
   APPLICATIONS,
   AREAS,
   SUBJECTS,
+  areaAccent,
   hasReviewedExplanation,
   isStyleQuestion,
   type Filters,
@@ -55,17 +56,20 @@ export function Chip({ children }: { children: ReactNode }) {
 
 export function PlusStudyCard({ notebookLink = true }: { notebookLink?: boolean }) {
   return (
-    <aside className="enem-card-highlight p-5 sm:p-6">
-      <div className="flex items-center justify-between gap-3">
-        <h2 className="font-display text-lg font-semibold">Caderno de Erros — Focli Plus</h2>
+    <aside className="focli-plus-card p-5 sm:p-6">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h2 className="font-display text-lg font-bold tracking-[-0.02em]">
+          Caderno de Erros — Focli Plus
+        </h2>
         <span
-          className="shrink-0 rounded-full bg-[var(--apple-indigo-tint)] px-2.5 py-0.5 text-[0.6875rem] font-semibold text-[var(--apple-indigo-text)]"
+          className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[var(--apple-blue-tint)] px-2.5 py-0.5 text-[0.6875rem] font-semibold text-[var(--apple-blue-text)]"
           aria-hidden
         >
+          <Lock size={11} strokeWidth={2.2} />
           Plus
         </span>
       </div>
-      <p className="mt-3 text-sm leading-relaxed">
+      <p className="mt-3 text-sm leading-relaxed text-foreground">
         Caderno de Erros no Focli Plus • R$ 19,90/mês, R$ 49,90 trimestral ou R$ 149,90 anual (Pix,
         liberação imediata)
       </p>
@@ -100,7 +104,7 @@ export function AreaProgressRail() {
     (catalog.data?.items ?? []).map((question) => [question.id, question.area]),
   );
   return (
-    <section className="enem-card space-y-3 p-5" aria-labelledby="enem-area-progress-title">
+    <section className="enem-card space-y-2 p-5" aria-labelledby="enem-area-progress-title">
       <h2 id="enem-area-progress-title" className="text-sm font-semibold">
         Progresso por área · Grátis
       </h2>
@@ -109,9 +113,18 @@ export function AreaProgressRail() {
         const correct = entries.filter((attempt) => attempt.correct).length;
         const percent = entries.length ? Math.round((100 * correct) / entries.length) : 0;
         return (
-          <div key={area} className="space-y-1.5">
-            <div className="flex items-baseline justify-between gap-3 text-sm">
-              <Link to="/questoes" search={{ area }} className="enem-source font-semibold">
+          <div key={area} className="space-y-1">
+            <div className="flex items-center justify-between gap-3 text-sm">
+              <Link
+                to="/questoes"
+                search={{ area }}
+                className="enem-source inline-flex min-h-11 items-center gap-2 font-semibold"
+              >
+                <span
+                  className="size-2 shrink-0 rounded-full"
+                  style={{ backgroundColor: areaAccent(area) }}
+                  aria-hidden
+                />
                 {area}
               </Link>
               <span className="tabular-nums text-[var(--enem-muted)]">
@@ -154,9 +167,9 @@ export function SourceLinks({
   const source =
     (pages.sourceOverrides as Record<string, string>)[question.id] ?? question.exam.split("#")[0];
   return (
-    <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-bold">
+    <div className="flex flex-wrap gap-x-5 gap-y-1 text-sm font-bold">
       <a
-        className="enem-source"
+        className="enem-source inline-flex min-h-11 items-center"
         href={firstPage ? `${source}#page=${firstPage}` : question.exam}
         target="_blank"
         rel="noreferrer"
@@ -166,7 +179,7 @@ export function SourceLinks({
       {verifiedPages?.slice(1).map((page) => (
         <a
           key={page}
-          className="enem-source"
+          className="enem-source inline-flex min-h-11 items-center"
           href={`${source}#page=${page}`}
           target="_blank"
           rel="noreferrer"
@@ -175,7 +188,12 @@ export function SourceLinks({
         </a>
       ))}
       {includeKey && (
-        <a className="enem-source" href={question.key} target="_blank" rel="noreferrer">
+        <a
+          className="enem-source inline-flex min-h-11 items-center"
+          href={question.key}
+          target="_blank"
+          rel="noreferrer"
+        >
           Ver gabarito do Inep ↗
         </a>
       )}
@@ -227,7 +245,7 @@ export function Solution({
         className={
           "inline-flex w-fit items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold " +
           (selected === answerIndex
-            ? "bg-[var(--apple-green-tint)] text-[var(--apple-green)]"
+            ? "bg-[var(--apple-green-tint)] text-[var(--apple-green-text)]"
             : "bg-[var(--apple-red-tint)] text-[var(--apple-red)]")
         }
       >
@@ -254,9 +272,11 @@ export function Solution({
             <h3 className="font-extrabold">Por que {letter(answerIndex)} está correta</h3>
             <p>{reasons[answerIndex]}</p>
           </div>
-          <details className="rounded-lg border p-3">
-            <summary className="cursor-pointer font-bold">Entenda as outras alternativas</summary>
-            <ul className="mt-2 space-y-2">
+          <details className="rounded-lg border px-3 py-1">
+            <summary className="min-h-11 cursor-pointer py-2.5 leading-6 font-bold">
+              Entenda as outras alternativas
+            </summary>
+            <ul className="mt-1 space-y-2 pb-2">
               {reasons.map(
                 (reason, index) =>
                   index !== answerIndex &&
@@ -376,8 +396,8 @@ export function FilterBar({
           />
         </span>
       </label>
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3 lg:flex lg:flex-wrap">
-        <label className="enem-filter sm:min-w-[10rem] lg:flex-1">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <label className="enem-filter">
           Área
           <select
             value={filters.area}
@@ -389,7 +409,7 @@ export function FilterBar({
             ))}
           </select>
         </label>
-        <label className="enem-filter sm:min-w-[10rem] lg:flex-1">
+        <label className="enem-filter">
           Matéria
           <select
             value={filters.subject}
@@ -401,7 +421,7 @@ export function FilterBar({
             ))}
           </select>
         </label>
-        <label className="enem-filter sm:min-w-[8rem] lg:w-36">
+        <label className="enem-filter">
           Ano
           <select
             value={filters.year}

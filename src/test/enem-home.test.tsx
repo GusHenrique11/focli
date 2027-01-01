@@ -88,7 +88,7 @@ describe("ENEM homepage identity-safe entry", () => {
     render(<EnemLanding />);
     expect(screen.getAllByText(/3\.100\+ questões oficiais/).length).toBeGreaterThan(0);
     expect(screen.getByText(/ENEM 2024 • Questão 140/)).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Confirmar resposta" })).toBeEnabled();
+    expect(screen.getByRole("button", { name: "Começar prática grátis" })).toBeEnabled();
     expect(screen.getByRole("link", { name: "Ver prova oficial do Inep" })).toHaveAttribute(
       "href",
       expect.stringContaining("download.inep.gov.br"),
@@ -100,11 +100,50 @@ describe("ENEM homepage identity-safe entry", () => {
     expect(document.body.textContent).not.toMatch(/Premium/);
     expect(document.body.textContent).not.toMatch(/simulados/i);
     expect(document.body.textContent).not.toMatch(/Sem anúncios/);
-    fireEvent.click(screen.getByRole("button", { name: "Confirmar resposta" }));
+    expect(document.body.textContent).not.toMatch(/no modo visitante, segue o horário/i);
+    fireEvent.click(screen.getByRole("button", { name: "Começar prática grátis" }));
     expect(harness.navigate).toHaveBeenCalledExactlyOnceWith({
       to: "/questoes",
       search: { sessao: "missao" },
     });
     expect(harness.startGuest).toHaveBeenCalledExactlyOnceWith({ origin: "home" });
+  });
+
+  it("bloqueia a Q140 para visitantes, convida a criar conta grátis e mantém links das 4 apostilas", () => {
+    harness.mode = "none";
+    render(<EnemLanding />);
+    expect(screen.getByText("Gabarito na hora")).toBeInTheDocument();
+    expect(screen.queryByText("Gabarito comentado")).not.toBeInTheDocument();
+    expect(
+      screen.getByText("A correção pelo gabarito acontece na prática, com conta gratuita."),
+    ).toBeInTheDocument();
+    expect(screen.queryByText("O Focli corrige redação do ENEM?")).not.toBeInTheDocument();
+
+    const optionButton = screen.getByRole("button", { name: /Muito bom e regular/ });
+    expect(optionButton).toHaveAttribute("aria-disabled", "true");
+    fireEvent.click(optionButton);
+
+    expect(screen.queryByText("1/5 hoje")).not.toBeInTheDocument();
+    expect(screen.queryByText(/Gabarito B/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Acertou!/)).not.toBeInTheDocument();
+    const signupLink = screen.getByRole("link", { name: "Criar conta grátis" });
+    expect(signupLink).toHaveAttribute("href", "/cadastro");
+    expect(signupLink.className).toContain("min-h-11");
+
+    for (const area of ["Matemática", "Ciências da Natureza", "Ciências Humanas", "Linguagens"]) {
+      const link = screen.getByRole("link", { name: new RegExp(area) });
+      expect(link).toHaveAttribute("href", "/questoes");
+    }
+  });
+
+  it("permite retorno tátil na Q140 apenas para conta logada", () => {
+    harness.mode = "user";
+    render(<EnemLanding />);
+    expect(screen.getByRole("button", { name: "Confirmar resposta" })).toBeEnabled();
+    expect(screen.getByText("0/5 hoje")).toBeInTheDocument();
+    fireEvent.click(screen.getByLabelText(/Muito bom e regular/));
+    expect(screen.getByText("1/5 hoje")).toBeInTheDocument();
+    expect(screen.getByText(/Gabarito B/)).toBeInTheDocument();
+    expect(screen.getByText(/Acertou!/)).toBeInTheDocument();
   });
 });

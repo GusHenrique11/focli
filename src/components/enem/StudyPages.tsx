@@ -15,6 +15,7 @@ import { practiceStreak, summarizeErrors } from "@/lib/enem/attempts";
 import type { BankView } from "@/lib/enem/bank-view";
 import {
   AREAS,
+  areaAccent,
   filterQuestionList,
   hasReviewedExplanation,
   isStyleQuestion,
@@ -150,19 +151,35 @@ export function Today() {
         </div>
         <ul className="space-y-2.5 border-t border-[var(--enem-line)] pt-6 text-sm leading-relaxed text-[var(--enem-muted)]">
           <li className="flex items-start gap-2.5">
-            <Check size={16} className="mt-0.5 shrink-0 text-[var(--enem-progress)]" aria-hidden />
+            <Check
+              size={16}
+              className="mt-0.5 shrink-0 text-[var(--apple-green-text)]"
+              aria-hidden
+            />
             <span>Questões selecionadas de edições recentes do ENEM</span>
           </li>
           <li className="flex items-start gap-2.5">
-            <Check size={16} className="mt-0.5 shrink-0 text-[var(--enem-progress)]" aria-hidden />
+            <Check
+              size={16}
+              className="mt-0.5 shrink-0 text-[var(--apple-green-text)]"
+              aria-hidden
+            />
             <span>Gabarito oficial do Inep e estatísticas de acerto</span>
           </li>
           <li className="flex items-start gap-2.5">
-            <Check size={16} className="mt-0.5 shrink-0 text-[var(--enem-progress)]" aria-hidden />
+            <Check
+              size={16}
+              className="mt-0.5 shrink-0 text-[var(--apple-green-text)]"
+              aria-hidden
+            />
             <span>Comentários disponíveis no Plus, depois de responder</span>
           </li>
           <li className="flex items-start gap-2.5">
-            <Check size={16} className="mt-0.5 shrink-0 text-[var(--enem-progress)]" aria-hidden />
+            <Check
+              size={16}
+              className="mt-0.5 shrink-0 text-[var(--apple-green-text)]"
+              aria-hidden
+            />
             <span>Estudo focado, uma questão por vez</span>
           </li>
         </ul>
@@ -310,19 +327,22 @@ export function Bank({
   return (
     <div className="enem-study-grid">
       <div className="min-w-0 space-y-5">
-        <header className="max-w-3xl space-y-2.5">
-          <p className="enem-kicker">{bankKicker}</p>
-          <h1 className="font-display text-[clamp(1.85rem,4vw,2.6rem)] leading-[1.12] font-semibold tracking-[-0.04em]">
+        <header className="max-w-3xl space-y-3">
+          <p className="inline-flex items-center gap-2 rounded-full border border-[var(--apple-separator)] bg-[var(--apple-surface)] px-3 py-1 text-xs font-semibold text-[var(--enem-muted)]">
+            <span className="size-1.5 rounded-full bg-[var(--apple-blue)]" aria-hidden />
+            {bankKicker}
+          </p>
+          <h1 className="font-display text-[clamp(2rem,4.4vw,2.9rem)] leading-[1.08] font-bold tracking-[-0.04em]">
             {bankHeading}
           </h1>
-          <p className="leading-relaxed text-[var(--enem-muted)]">
+          <p className="max-w-2xl leading-relaxed text-[var(--enem-muted)]">
             3.100+ questões oficiais com referência e link para prova e gabarito do Inep, além de
             140 questões inéditas estilo ENEM revisadas nas 14 matérias. A correção pelo gabarito
             pede conta gratuita.
           </p>
         </header>
         <div
-          className="flex flex-wrap gap-x-4 gap-y-1 border-b border-[var(--enem-line)]"
+          className="flex flex-wrap gap-1.5 rounded-2xl bg-[var(--apple-fill)] p-1.5"
           role="group"
           aria-label="Filtrar por área"
         >
@@ -330,7 +350,7 @@ export function Bank({
             <button
               key={area || "todas"}
               type="button"
-              className="enem-area-tab"
+              className="enem-area-tab inline-flex items-center gap-2"
               aria-pressed={filters.area === area}
               onClick={() =>
                 onViewChange({
@@ -340,6 +360,13 @@ export function Bank({
                 })
               }
             >
+              {area ? (
+                <span
+                  className="size-2 shrink-0 rounded-full"
+                  style={{ backgroundColor: areaAccent(area) }}
+                  aria-hidden
+                />
+              ) : null}
               {area || "Todas"}
             </button>
           ))}
@@ -451,8 +478,17 @@ export function Bank({
           {visibleResults.map((question) => {
             const attempt = latest.get(question.id);
             return (
-              <li key={question.id} className="enem-question-card space-y-3 p-4 sm:p-5">
-                <p className="text-xs leading-relaxed text-[var(--enem-muted)]">
+              <li
+                key={question.id}
+                className="enem-question-card space-y-3 border-l-[3px] p-4 sm:p-5"
+                style={{ borderLeftColor: areaAccent(question.area) }}
+              >
+                <p className="inline-flex flex-wrap items-center gap-1.5 text-xs leading-relaxed text-[var(--enem-muted)]">
+                  <span
+                    className="size-2 shrink-0 rounded-full"
+                    style={{ backgroundColor: areaAccent(question.area) }}
+                    aria-hidden
+                  />
                   {origin(question)} · {question.area}
                 </p>
                 <h3 className="text-lg font-bold">{question.title}</h3>

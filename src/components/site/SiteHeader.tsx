@@ -42,6 +42,7 @@ export function SiteHeader() {
   const navigate = useNavigate();
   const [menuOpen, setMenuOpen] = useState(false);
   const [accountOpen, setAccountOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
   const accountButton = useRef<HTMLButtonElement>(null);
   const menuId = useId();
@@ -49,6 +50,14 @@ export function SiteHeader() {
   const loggedIn = mode === "user";
   const name = loggedIn ? state.profile.display_name || "Você" : "";
   const initial = (name || "V").charAt(0).toUpperCase();
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const onScroll = () => setScrolled(window.scrollY > 16);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     setMenuOpen(false);
@@ -90,8 +99,11 @@ export function SiteHeader() {
   }
 
   return (
-    <header className="apple-glass sticky top-0 z-30 border-b pt-[env(safe-area-inset-top)]">
-      <div className="mx-auto flex min-h-[3.75rem] max-w-[1440px] items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+    <header className="sticky top-0 z-30 px-3 pt-[calc(0.65rem+env(safe-area-inset-top))] sm:px-5">
+      <div
+        data-scrolled={scrolled ? "true" : "false"}
+        className="focli-nav-pill mx-auto flex min-h-[3.5rem] max-w-[1180px] items-center justify-between gap-2.5 px-3 py-1.5 sm:gap-3 sm:px-4"
+      >
         <FocliLogo />
 
         <nav
@@ -101,13 +113,13 @@ export function SiteHeader() {
           {renderLinks(false)}
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2">
           <button
             type="button"
             onClick={cycleAppearance}
             aria-label={isDark ? "Mudar para aparência clara" : "Mudar para aparência escura"}
             title={isDark ? "Aparência clara" : "Aparência escura"}
-            className="grid size-11 place-items-center rounded-full bg-[var(--apple-fill)] text-foreground transition-colors hover:bg-[var(--apple-fill-secondary)]"
+            className="grid size-11 min-h-[44px] min-w-[44px] shrink-0 place-items-center rounded-full bg-[var(--apple-fill)] text-foreground transition-colors hover:bg-[var(--apple-fill-secondary)]"
           >
             {isDark ? (
               <Sun size={18} strokeWidth={1.75} aria-hidden />
@@ -117,7 +129,7 @@ export function SiteHeader() {
           </button>
 
           {loggedIn ? (
-            <div className="relative">
+            <div className="relative shrink-0">
               <button
                 ref={accountButton}
                 type="button"
@@ -125,7 +137,7 @@ export function SiteHeader() {
                 aria-expanded={accountOpen}
                 aria-controls={accountId}
                 aria-haspopup="menu"
-                className="grid size-11 place-items-center rounded-full bg-[var(--apple-blue-tint)] text-sm font-semibold text-[var(--apple-blue-text)] ring-1 ring-[var(--apple-separator)] transition-transform active:scale-95"
+                className="grid size-11 min-h-[44px] min-w-[44px] shrink-0 place-items-center rounded-full bg-[var(--apple-blue-tint)] text-sm font-semibold text-[var(--apple-blue-text)] ring-1 ring-[var(--apple-separator)] transition-transform active:scale-95"
                 onClick={() => setAccountOpen((open) => !open)}
               >
                 {initial}
@@ -158,7 +170,7 @@ export function SiteHeader() {
           ) : (
             <Link
               to="/entrar"
-              className="inline-flex min-h-11 items-center rounded-full bg-[var(--apple-blue)] px-4.5 text-sm font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_4px_14px_-6px_rgba(0,122,255,0.55)] transition-colors hover:bg-[var(--apple-blue-hover)]"
+              className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-full bg-[var(--apple-blue)] px-4.5 text-sm font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_4px_14px_-6px_rgba(0,122,255,0.55)] transition-colors hover:bg-[var(--apple-blue-hover)]"
             >
               Entrar
             </Link>
@@ -167,7 +179,7 @@ export function SiteHeader() {
           <button
             ref={menuButton}
             type="button"
-            className="grid size-11 place-items-center rounded-full bg-[var(--apple-fill)] text-foreground transition-colors hover:bg-[var(--apple-fill-secondary)] md:hidden"
+            className="grid size-11 min-h-[44px] min-w-[44px] shrink-0 place-items-center rounded-full bg-[var(--apple-fill)] text-foreground transition-colors hover:bg-[var(--apple-fill-secondary)] md:hidden"
             aria-expanded={menuOpen}
             aria-controls={menuId}
             aria-label={menuOpen ? "Fechar menu" : "Abrir menu"}
@@ -183,7 +195,7 @@ export function SiteHeader() {
       </div>
 
       {menuOpen && (
-        <div className="px-3 pb-3 pt-1 md:hidden">
+        <div className="mx-auto max-w-[1180px] pt-2 md:hidden">
           <nav
             id={menuId}
             aria-label="Navegação do site"

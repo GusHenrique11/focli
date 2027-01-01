@@ -1,6 +1,7 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
+import { Check, Lock } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { CheckoutModal, PaymentTestModeBanner } from "@/components/volta/Checkout";
@@ -231,29 +232,49 @@ function PremiumPlans({
       {stripeCheckout && (
         <CheckoutModal priceId={stripeCheckout} onClose={() => setStripeCheckout(null)} />
       )}
-      <p className="enem-kicker-plus">Focli Plus · Planos de estudo</p>
-      <h1 className="mx-auto mt-4 max-w-3xl font-display text-3xl font-semibold leading-tight tracking-tight md:text-[2.6rem]">
+      <p className="font-authorial text-[clamp(1.75rem,3vw,2.35rem)] leading-none italic text-[var(--apple-blue-text)]">
+        Focli Plus
+      </p>
+      <h1 className="mx-auto mt-3 max-w-3xl font-display text-[clamp(2rem,4.5vw,3.2rem)] font-bold leading-[1.06] tracking-[-0.04em] text-balance">
         Focli Plus para revisar seus erros no ENEM
       </h1>
       <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-[var(--enem-muted)] sm:text-base">
         Mantenha 5 questões grátis e o progresso por área, ou desbloqueie o Caderno de Erros e
         comentários disponíveis nas questões, com Pix ou cartão.
       </p>
+      <ul
+        aria-label="Fatos sobre o Focli Plus"
+        className="mx-auto mt-5 flex max-w-3xl flex-wrap justify-center gap-2"
+      >
+        <li className="focli-fact-chip">
+          <span className="size-1.5 rounded-full bg-[var(--apple-blue)]" aria-hidden />
+          3.100+ questões oficiais
+        </li>
+        <li className="focli-fact-chip">
+          <Lock size={12} strokeWidth={2.2} className="text-[var(--apple-blue-text)]" aria-hidden />
+          Caderno de Erros exclusivo Plus
+        </li>
+        <li className="focli-fact-chip">
+          <span className="size-1.5 rounded-full bg-[var(--apple-blue)]" aria-hidden />
+          Pix com liberação imediata
+        </li>
+      </ul>
 
-      <div className="mx-auto mt-8 grid max-w-4xl gap-3 text-left sm:grid-cols-2">
-        <section className="enem-card p-4 sm:p-5">
-          <p className="w-fit rounded-full border border-[var(--enem-line)] px-2.5 py-1 text-[0.7rem] font-bold">
+      <div className="mx-auto mt-8 grid max-w-4xl gap-4 text-left sm:grid-cols-[0.9fr_1.1fr]">
+        <section className="enem-card p-5 sm:p-6">
+          <p className="w-fit rounded-full border border-[var(--enem-line)] px-2.5 py-1 text-[0.7rem] font-bold text-[var(--enem-muted)]">
             Gratuito
           </p>
           <p className="mt-3 text-sm leading-relaxed text-[var(--enem-muted)]">
             5 questões por dia • Progresso por área • Gabarito com conta gratuita
           </p>
         </section>
-        <section className="enem-card-highlight p-4 sm:p-5">
-          <p className="w-fit rounded-full border border-[var(--enem-highlight-border)] px-2.5 py-1 text-[0.7rem] font-bold text-[var(--enem-highlight-border)]">
+        <section className="focli-plus-card p-5 sm:p-6">
+          <p className="inline-flex w-fit items-center gap-1.5 rounded-full bg-[var(--apple-blue-tint)] px-2.5 py-1 text-[0.7rem] font-bold text-[var(--apple-blue-text)]">
+            <Lock size={11} strokeWidth={2.2} aria-hidden />
             Focli Plus
           </p>
-          <p className="mt-3 text-sm leading-relaxed text-[var(--enem-muted)]">
+          <p className="mt-3 text-sm leading-relaxed text-foreground">
             Caderno de Erros exclusivo • Comentários disponíveis nas questões • Progresso e
             histórico por área
           </p>
@@ -306,24 +327,26 @@ function PremiumPlans({
               <section
                 key={offer.plan}
                 className={
-                  "enem-plan-card relative flex flex-col gap-3 p-5 sm:p-6 " +
-                  (featured ? "enem-plan-featured" : "")
+                  "relative flex flex-col gap-3 p-5 sm:p-6 " +
+                  (featured ? "focli-plus-card" : "enem-plan-card")
                 }
               >
                 <div className="flex flex-wrap items-center gap-2">
-                  <h2 className="enem-kicker">{planLabels[offer.plan]}</h2>
+                  <h2 className="font-mono text-xs font-bold tracking-[0.06em] text-[var(--enem-muted)] uppercase">
+                    {planLabels[offer.plan]}
+                  </h2>
                   {featured && (
-                    <p className="rounded-full bg-[var(--enem-highlight)] px-2.5 py-1 text-[0.7rem] font-bold text-[var(--enem-highlight-border)]">
+                    <p className="rounded-full bg-[var(--apple-blue-tint)] px-2.5 py-1 text-[0.7rem] font-bold text-[var(--apple-blue-text)]">
                       Mais escolhido
                     </p>
                   )}
                   {offer.plan === "premium_yearly" && (
-                    <p className="rounded-full border border-[var(--enem-line)] px-2.5 py-1 text-[0.7rem] font-bold">
+                    <p className="rounded-full border border-[var(--enem-line)] px-2.5 py-1 text-[0.7rem] font-bold text-foreground">
                       Melhor custo-benefício
                     </p>
                   )}
                 </div>
-                <p className="font-display text-3xl font-semibold tracking-tight">
+                <p className="font-display text-3xl font-bold tracking-[-0.03em]">
                   {formatBrl.format(offer.priceCents / 100)}
                   <span className="ml-1 text-base font-medium text-[var(--enem-muted)]">
                     {offer.plan === "premium_monthly"
@@ -342,15 +365,30 @@ function PremiumPlans({
                   Renovação a cada {offer.days} dias
                 </p>
                 <p className="text-sm font-semibold">Pix ou cartão</p>
-                <ul className="space-y-2 text-sm">
+                <ul className="flex-1 space-y-2.5 text-sm">
                   {plusPlanFeatures.map((item) => (
                     <li key={item} className="flex items-start gap-2">
-                      <span aria-hidden>•</span>
-                      {item}
+                      <Check
+                        size={15}
+                        strokeWidth={2.25}
+                        className="mt-0.5 shrink-0 text-[var(--apple-blue-text)]"
+                        aria-hidden
+                      />
+                      <span>{item}</span>
                     </li>
                   ))}
-                  {featured && <li>Economia de 16% em relação ao mensal</li>}
-                  {offer.plan === "premium_yearly" && <li>Economia de 37% em relação ao mensal</li>}
+                  {featured && (
+                    <li className="flex items-start gap-2 font-medium text-[var(--apple-green-text)]">
+                      <Check size={15} strokeWidth={2.25} className="mt-0.5 shrink-0" aria-hidden />
+                      <span>Economia de 16% em relação ao mensal</span>
+                    </li>
+                  )}
+                  {offer.plan === "premium_yearly" && (
+                    <li className="flex items-start gap-2 font-medium text-[var(--apple-green-text)]">
+                      <Check size={15} strokeWidth={2.25} className="mt-0.5 shrink-0" aria-hidden />
+                      <span>Economia de 37% em relação ao mensal</span>
+                    </li>
+                  )}
                 </ul>
                 <button
                   type="button"
@@ -358,7 +396,7 @@ function PremiumPlans({
                   onClick={() => void subscribe(offer)}
                   className={
                     "mt-2 min-h-11 w-full px-3 py-2 text-sm disabled:opacity-60 " +
-                    (featured ? "enem-button" : "enem-button enem-button-secondary")
+                    (featured ? "enem-button focli-hero-cta" : "enem-button enem-button-secondary")
                   }
                 >
                   {isPremium
@@ -410,8 +448,10 @@ function PremiumPlans({
                 Continuar no gratuito
               </Link>
             </section>
-            <section className="enem-plan-card enem-plan-featured flex flex-col p-6">
-              <p className="enem-kicker-plus">Plus</p>
+            <section className="focli-plus-card flex flex-col p-6">
+              <p className="font-mono text-xs font-bold tracking-[0.06em] text-[var(--apple-blue-text)] uppercase">
+                Plus
+              </p>
               <h3 className="mt-3 font-display text-2xl font-semibold">Focli Plus</h3>
               <p className="mt-2 text-sm text-[var(--enem-muted)]">
                 Caderno de Erros exclusivo e comentários disponíveis nas questões.

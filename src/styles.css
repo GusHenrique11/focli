@@ -1,8 +1,112 @@
 @import "tailwindcss" source(none);
-@import "tw-animate-css";
+@import "./components/enem/study.css";
 @source "../src";
+@source not "../src/test";
+@source not "../src/content";
 
 @custom-variant dark (&:is(.dark *));
+
+/* Self-hosted OFL Editorial Voice — Instrument Serif Italic (zero runtime Google Fonts) */
+@font-face {
+  font-family: "Instrument Serif";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/instrument-serif-latin-ext-400-italic.woff2") format("woff2");
+  unicode-range:
+    U+20, U+A0, U+100-107, U+10A-113, U+116-11B, U+11E-123, U+126-127, U+12A-12B, U+12E-130,
+    U+132-133, U+136-137, U+139-13E, U+141-148, U+14A-14D, U+150-151, U+154-15B, U+15E-161,
+    U+164-165, U+16A-17E, U+1CD-1CE, U+218-21B, U+237, U+2C7, U+2DD, U+300-304, U+306-308,
+    U+30A-30C, U+326-328, U+1E80-1E85, U+1E9E, U+1EF2-1EF3;
+}
+
+@font-face {
+  font-family: "Instrument Serif";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/instrument-serif-latin-400-italic.woff2") format("woff2");
+  unicode-range:
+    U+20-7E, U+A0-A3, U+A5, U+A7-AB, U+AE-B0, U+B4, U+B6-B8, U+BA-BB, U+BF-FF, U+131, U+152-153,
+    U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308, U+2013-2014, U+2018-201A, U+201C-201E, U+2022,
+    U+2026, U+2039-203A, U+20AC, U+2122, U+2212;
+}
+
+/* Self-hosted OFL Reading & Quiz Quote Serif — Source Serif 4 (zero runtime Google Fonts) */
+@font-face {
+  font-family: "Source Serif 4";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/source-serif-4-latin-ext-400-normal.woff2") format("woff2");
+  unicode-range:
+    U+20, U+A0, U+100-12B, U+12E-130, U+134-151, U+154-165, U+168-17F, U+18F, U+192, U+1A0-1A1,
+    U+1AF-1B0, U+1CD-1DC, U+1E6-1E7, U+1F8-1F9, U+218-21B, U+237, U+251, U+259, U+261, U+2B0,
+    U+2B2-2B3, U+2B7-2B8, U+2BC, U+2BE-2BF, U+2C7-2CC, U+2DD, U+2E1-2E3, U+300-301, U+303-304,
+    U+306-30C, U+31B, U+323, U+326-329, U+32E, U+331, U+1E0C-1E0F, U+1E20-1E21, U+1E24-1E25,
+    U+1E80-1E85, U+1E9E, U+1EF2-1EF9;
+}
+
+@font-face {
+  font-family: "Source Serif 4";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/source-serif-4-latin-400-normal.woff2") format("woff2");
+  unicode-range:
+    U+20-7E, U+A0-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+300-304, U+308-309, U+2013-2014,
+    U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+20AC, U+2122, U+2212;
+}
+
+@font-face {
+  font-family: "Source Serif 4";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/source-serif-4-latin-ext-600-normal.woff2") format("woff2");
+  unicode-range:
+    U+20, U+A0, U+100-12B, U+12E-130, U+134-151, U+154-165, U+168-17F, U+18F, U+192, U+1A0-1A1,
+    U+1AF-1B0, U+1CD-1DC, U+1E6-1E7, U+1F8-1F9, U+218-21B, U+237, U+251, U+259, U+261, U+2B0,
+    U+2B2-2B3, U+2B7-2B8, U+2BC, U+2BE-2BF, U+2C7-2CC, U+2DD, U+2E1-2E3, U+300-301, U+303-304,
+    U+306-30C, U+31B, U+323, U+326-329, U+32E, U+331, U+1E0C-1E0F, U+1E20-1E21, U+1E24-1E25,
+    U+1E80-1E85, U+1E9E, U+1EF2-1EF9;
+}
+
+@font-face {
+  font-family: "Source Serif 4";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/source-serif-4-latin-600-normal.woff2") format("woff2");
+  unicode-range:
+    U+20-7E, U+A0-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+300-304, U+308-309, U+2013-2014,
+    U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+20AC, U+2122, U+2212;
+}
+
+@font-face {
+  font-family: "Source Serif 4";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/source-serif-4-latin-ext-700-normal.woff2") format("woff2");
+  unicode-range:
+    U+20, U+A0, U+100-12B, U+12E-130, U+134-151, U+154-165, U+168-17F, U+18F, U+192, U+1A0-1A1,
+    U+1AF-1B0, U+1CD-1DC, U+1E6-1E7, U+1F8-1F9, U+218-21B, U+237, U+251, U+259, U+261, U+2B0,
+    U+2B2-2B3, U+2B7-2B8, U+2BC, U+2BE-2BF, U+2C7-2CC, U+2DD, U+2E1-2E3, U+300-301, U+303-304,
+    U+306-30C, U+31B, U+323, U+326-329, U+32E, U+331, U+1E0C-1E0F, U+1E20-1E21, U+1E24-1E25,
+    U+1E80-1E85, U+1E9E, U+1EF2-1EF9;
+}
+
+@font-face {
+  font-family: "Source Serif 4";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/source-serif-4-latin-700-normal.woff2") format("woff2");
+  unicode-range:
+    U+20-7E, U+A0-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+300-304, U+308-309, U+2013-2014,
+    U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+20AC, U+2122, U+2212;
+}
 
 @theme inline {
   --font-display:
@@ -11,7 +115,8 @@
   --font-sans:
     -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", system-ui,
     sans-serif;
-  --font-editorial: ui-serif, "New York", "Source Serif 4", Georgia, serif;
+  --font-editorial: "Source Serif 4", ui-serif, "New York", Georgia, serif;
+  --font-authorial: "Instrument Serif", ui-serif, Georgia, serif;
   --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
 
   --radius-sm: calc(var(--radius) - 6px);
@@ -94,6 +199,7 @@
   --apple-blue-hover: #0062cc;
   --apple-blue-tint: rgba(0, 122, 255, 0.11);
   --apple-green: #248a3d;
+  --apple-green-text: #166b2b;
   --apple-green-tint: rgba(52, 199, 89, 0.14);
   --apple-indigo: #5856d6;
   --apple-indigo-text: #4644b8;
@@ -138,9 +244,9 @@
   --muted-foreground: var(--apple-label-secondary);
   --subtle: var(--apple-label-secondary);
   --accent: var(--apple-green-tint);
-  --accent-foreground: var(--apple-green);
+  --accent-foreground: var(--apple-green-text);
   --mint: var(--apple-green-tint);
-  --mint-foreground: var(--apple-green);
+  --mint-foreground: var(--apple-green-text);
   --gold: var(--apple-orange-tint);
   --gold-foreground: var(--apple-orange);
   --peach: var(--apple-indigo-tint);
@@ -185,6 +291,7 @@
   --apple-blue-hover: #0864e0;
   --apple-blue-tint: rgba(10, 132, 255, 0.2);
   --apple-green: #30d158;
+  --apple-green-text: #30d158;
   --apple-green-tint: rgba(48, 209, 88, 0.18);
   --apple-indigo: #5e5ce6;
   --apple-indigo-text: #a5a3ff;
@@ -469,18 +576,436 @@
   }
 }
 
+/* ==========================================================================
+   Authorial Home System ("Da pilha ao foco") — Glass Pill, Ambient Light,
+   Kinetic Entry, Tactile Workbooks & Hero Demo Micro-Pop
+   ========================================================================== */
+
+/* Floating Glass Pill Nav with Specular Gradient Border (higher opacity while scrolling) */
+.focli-nav-pill {
+  position: relative;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.84);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(60, 60, 67, 0.06),
+    0 0 0 0.5px rgba(0, 0, 0, 0.08),
+    0 10px 26px -14px rgba(0, 0, 0, 0.16);
+  transition:
+    background-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.focli-nav-pill[data-scrolled="true"] {
+  background: rgba(255, 255, 255, 0.97);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.98),
+    0 0 0 0.5px rgba(0, 0, 0, 0.11),
+    0 14px 32px -14px rgba(0, 0, 0, 0.22);
+}
+
+:root.dark .focli-nav-pill {
+  background: rgba(22, 22, 26, 0.92);
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 0 0 0.5px rgba(0, 0, 0, 0.7),
+    0 16px 36px -14px rgba(0, 0, 0, 0.85);
+}
+
+:root.dark .focli-nav-pill[data-scrolled="true"] {
+  background: rgba(18, 18, 22, 0.97);
+  border-color: rgba(255, 255, 255, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 0 0 0.5px rgba(0, 0, 0, 0.82),
+    0 18px 42px -12px rgba(0, 0, 0, 0.92);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) .focli-nav-pill {
+    background: rgba(22, 22, 26, 0.92);
+    border-color: rgba(255, 255, 255, 0.16);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.14),
+      0 0 0 0.5px rgba(0, 0, 0, 0.7),
+      0 16px 36px -14px rgba(0, 0, 0, 0.85);
+  }
+  :root:not(.light) .focli-nav-pill[data-scrolled="true"] {
+    background: rgba(18, 18, 22, 0.97);
+    border-color: rgba(255, 255, 255, 0.22);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.18),
+      0 0 0 0.5px rgba(0, 0, 0, 0.82),
+      0 18px 42px -12px rgba(0, 0, 0, 0.92);
+  }
+}
+
+@media (min-width: 768px) {
+  .focli-nav-pill {
+    border: 0;
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(24px) saturate(190%);
+    -webkit-backdrop-filter: blur(24px) saturate(190%);
+    box-shadow:
+      inset 0 1px 1px var(--apple-glass-specular),
+      0 12px 32px -14px rgba(0, 0, 0, 0.16),
+      0 1px 3px rgba(0, 0, 0, 0.06);
+    isolation: isolate;
+  }
+
+  .focli-nav-pill[data-scrolled="true"] {
+    background: rgba(255, 255, 255, 0.96);
+    box-shadow:
+      inset 0 1px 1px rgba(255, 255, 255, 0.98),
+      0 16px 38px -14px rgba(0, 0, 0, 0.22),
+      0 1px 4px rgba(0, 0, 0, 0.08);
+  }
+
+  .focli-nav-pill::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1.25px;
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.92) 0%,
+      rgba(255, 255, 255, 0.36) 24%,
+      rgba(60, 60, 67, 0.08) 50%,
+      rgba(60, 60, 67, 0.12) 78%,
+      rgba(255, 255, 255, 0.72) 100%
+    );
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  :root.dark .focli-nav-pill {
+    background: rgba(18, 18, 22, 0.88);
+    box-shadow:
+      inset 0 1px 1px rgba(255, 255, 255, 0.14),
+      0 18px 44px -14px rgba(0, 0, 0, 0.85),
+      0 2px 8px rgba(0, 0, 0, 0.5);
+  }
+
+  :root.dark .focli-nav-pill[data-scrolled="true"] {
+    background: rgba(18, 18, 22, 0.96);
+    box-shadow:
+      inset 0 1px 1px rgba(255, 255, 255, 0.18),
+      0 20px 48px -12px rgba(0, 0, 0, 0.92),
+      0 2px 10px rgba(0, 0, 0, 0.62);
+  }
+
+  :root.dark .focli-nav-pill::before {
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.44) 0%,
+      rgba(255, 255, 255, 0.14) 24%,
+      rgba(255, 255, 255, 0.02) 48%,
+      rgba(255, 255, 255, 0.08) 78%,
+      rgba(255, 255, 255, 0.3) 100%
+    );
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not(.light) .focli-nav-pill {
+      background: rgba(18, 18, 22, 0.88);
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.14),
+        0 18px 44px -14px rgba(0, 0, 0, 0.85),
+        0 2px 8px rgba(0, 0, 0, 0.5);
+    }
+    :root:not(.light) .focli-nav-pill[data-scrolled="true"] {
+      background: rgba(18, 18, 22, 0.96);
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.18),
+        0 20px 48px -12px rgba(0, 0, 0, 0.92),
+        0 2px 10px rgba(0, 0, 0, 0.62);
+    }
+    :root:not(.light) .focli-nav-pill::before {
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.44) 0%,
+        rgba(255, 255, 255, 0.14) 24%,
+        rgba(255, 255, 255, 0.02) 48%,
+        rgba(255, 255, 255, 0.08) 78%,
+        rgba(255, 255, 255, 0.3) 100%
+      );
+    }
+  }
+}
+
+/* Continuous Single-World Ambient Lighting (Cold Stack -> Neutral Fold -> Warm Hit) */
+.focli-home-world {
+  position: relative;
+  background-color: var(--apple-bg);
+  background-attachment: scroll;
+  color: var(--apple-label);
+  background-image:
+    radial-gradient(ellipse 92% 40% at 50% -4%, rgba(176, 202, 244, 0.42), transparent 68%),
+    radial-gradient(ellipse 74% 36% at 52% 42%, rgba(0, 110, 254, 0.065), transparent 70%),
+    radial-gradient(ellipse 84% 34% at 48% 68%, rgba(248, 232, 198, 0.46), transparent 72%),
+    radial-gradient(ellipse 56% 24% at 58% 72%, rgba(36, 138, 61, 0.06), transparent 70%);
+}
+
+:root.dark .focli-home-world {
+  background-color: #000000;
+  background-image:
+    radial-gradient(ellipse 86% 36% at 50% -4%, rgba(22, 54, 112, 0.34), transparent 66%),
+    radial-gradient(ellipse 68% 34% at 52% 42%, rgba(9, 111, 250, 0.13), transparent 70%),
+    radial-gradient(ellipse 76% 32% at 50% 69%, rgba(36, 138, 61, 0.14), transparent 70%);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) .focli-home-world {
+    background-color: #000000;
+    background-image:
+      radial-gradient(ellipse 86% 36% at 50% -4%, rgba(22, 54, 112, 0.34), transparent 66%),
+      radial-gradient(ellipse 68% 34% at 52% 42%, rgba(9, 111, 250, 0.13), transparent 70%),
+      radial-gradient(ellipse 76% 32% at 50% 69%, rgba(36, 138, 61, 0.14), transparent 70%);
+  }
+}
+
+/* Primary Hero CTA keeps brand blue even during brief SSR loading (disabled attribute preserved) */
+.focli-hero-cta {
+  transition:
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 160ms ease,
+    box-shadow 200ms ease,
+    opacity 180ms ease;
+}
+
+.focli-hero-cta:disabled {
+  background: var(--apple-blue);
+  color: #ffffff;
+  opacity: 0.78;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 6px 18px -8px color-mix(in srgb, var(--apple-blue) 55%, transparent);
+}
+
+.focli-hero-cta:not(:disabled):hover {
+  background: var(--apple-blue-hover);
+  transform: translateY(-1px);
+}
+
+.focli-hero-cta:not(:disabled):active {
+  transform: scale(0.98);
+}
+
+/* Hero Word-by-Word Blur-Up Entry:
+   - Mobile (< 768px): keeps H1 as a single unified inline text block so the H1 itself stays the
+     Lighthouse LCP element with zero multi-layer blur cost on mobile CPUs.
+   - Desktop (>= 768px): full staggered word-by-word blur-up (expo.out <= 480ms). */
+@keyframes focli-word-in {
+  from {
+    opacity: 1;
+    filter: blur(5px);
+    transform: translateY(16px);
+  }
+  72% {
+    opacity: 1;
+    filter: none;
+    transform: translateY(-2px);
+  }
+  to {
+    opacity: 1;
+    filter: none;
+    transform: translateY(0);
+  }
+}
+
+.focli-word {
+  display: inline;
+}
+
+@media (min-width: 768px) {
+  .focli-word {
+    display: inline-block;
+    animation: focli-word-in 380ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: var(--word-delay, 0ms);
+  }
+}
+
+/* Factual Liquid Glass Micro-Chips (zero per-chip backdrop readback for mobile 60fps & fast FCP) */
+.focli-fact-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  border-radius: 9999px;
+  border: 1px solid var(--apple-separator);
+  background: color-mix(in srgb, var(--apple-surface) 88%, transparent);
+  padding: 0.4rem 0.85rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--apple-label);
+  box-shadow:
+    inset 0 1px 0 var(--apple-glass-specular),
+    0 2px 8px -4px rgba(0, 0, 0, 0.08);
+}
+
+/* Hero Interactive Question Demo — Check Draw-On + Spring Micro-Pop */
+@keyframes focli-pop {
+  0% {
+    transform: scale(0.985);
+  }
+  55% {
+    transform: scale(1.014);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes focli-check-stroke {
+  from {
+    stroke-dashoffset: 28;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.focli-option-pop {
+  animation: focli-pop 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.focli-check-path {
+  stroke-dasharray: 28;
+  stroke-dashoffset: 0;
+  animation: focli-check-stroke 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Tactile Physical ENEM Workbook Cards (4 Area Colors + Bright Accent Top Edge + Spine + Cream Striated Pages #F4EEDF) */
+.focli-workbook {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 12.25rem;
+  border-radius: 16px 22px 22px 16px;
+  border-top: 3px solid var(--book-accent, rgba(255, 255, 255, 0.28));
+  padding: 1.35rem 1.45rem 1.25rem 1.75rem;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 14px 28px -14px rgba(0, 0, 0, 0.28);
+  transition:
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.focli-workbook::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 12px;
+  border-radius: 16px 0 0 16px;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.26) 0%,
+    rgba(255, 255, 255, 0.14) 70%,
+    rgba(0, 0, 0, 0.16) 100%
+  );
+  pointer-events: none;
+}
+
+.focli-workbook::after {
+  content: "";
+  position: absolute;
+  top: 10px;
+  right: 4px;
+  bottom: 10px;
+  width: 6px;
+  border-radius: 0 6px 6px 0;
+  background: repeating-linear-gradient(0deg, #f4eedf 0 2px, #dcd3bf 2px 4px);
+  box-shadow: inset 1px 0 2px rgba(0, 0, 0, 0.18);
+  pointer-events: none;
+}
+
+.focli-workbook:hover {
+  transform: translateY(-4px) rotate(-0.45deg);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 22px 38px -16px rgba(0, 0, 0, 0.34);
+}
+
+.focli-workbook:focus-visible {
+  outline: 3px solid var(--apple-blue);
+  outline-offset: 3px;
+}
+
+/* Desirable Plus Card (Apple Blue Luminous Edge, Zero Generic Purple Gradient) */
+.focli-plus-card {
+  position: relative;
+  border-radius: 26px;
+  border: 1.5px solid color-mix(in srgb, var(--apple-blue) 52%, var(--apple-separator));
+  background: linear-gradient(
+    160deg,
+    var(--apple-surface) 0%,
+    color-mix(in srgb, var(--apple-blue) 6%, var(--apple-surface)) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 var(--apple-glass-specular),
+    0 24px 52px -24px color-mix(in srgb, var(--apple-blue) 36%, transparent);
+}
+
+:root.dark .focli-plus-card {
+  border-color: color-mix(in srgb, var(--apple-blue) 65%, rgba(255, 255, 255, 0.12));
+  background: linear-gradient(160deg, #161b26 0%, #0d121d 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 26px 56px -22px rgba(9, 111, 250, 0.32);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) .focli-plus-card {
+    border-color: color-mix(in srgb, var(--apple-blue) 65%, rgba(255, 255, 255, 0.12));
+    background: linear-gradient(160deg, #161b26 0%, #0d121d 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.12),
+      0 26px 56px -22px rgba(9, 111, 250, 0.32);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .focli-nav-pill,
+  .focli-fact-chip {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .btn-primary,
   .btn-outline,
-  .field {
+  .field,
+  .focli-nav-pill,
+  .focli-hero-cta,
+  .focli-workbook {
     transition: none;
   }
   .btn-primary:active,
-  .btn-outline:active {
+  .btn-outline:active,
+  .focli-hero-cta:not(:disabled):hover,
+  .focli-hero-cta:not(:disabled):active,
+  .focli-workbook:hover {
     transform: none;
   }
-  .float-slow {
+  .float-slow,
+  .focli-word,
+  .focli-option-pop,
+  .focli-check-path {
     animation: none;
+    filter: none;
+    opacity: 1;
+    transform: none;
   }
   nav[aria-label="Navegação principal"] a,
   nav[aria-label="Navegação principal"] button {
