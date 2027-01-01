@@ -104,7 +104,7 @@ export function AreaProgressRail() {
     (catalog.data?.items ?? []).map((question) => [question.id, question.area]),
   );
   return (
-    <section className="enem-card space-y-3 p-5" aria-labelledby="enem-area-progress-title">
+    <section className="enem-card space-y-2 p-5" aria-labelledby="enem-area-progress-title">
       <h2 id="enem-area-progress-title" className="text-sm font-semibold">
         Progresso por área · Grátis
       </h2>
@@ -113,12 +113,12 @@ export function AreaProgressRail() {
         const correct = entries.filter((attempt) => attempt.correct).length;
         const percent = entries.length ? Math.round((100 * correct) / entries.length) : 0;
         return (
-          <div key={area} className="space-y-1.5">
-            <div className="flex items-baseline justify-between gap-3 text-sm">
+          <div key={area} className="space-y-1">
+            <div className="flex items-center justify-between gap-3 text-sm">
               <Link
                 to="/questoes"
                 search={{ area }}
-                className="enem-source inline-flex items-center gap-2 font-semibold"
+                className="enem-source inline-flex min-h-11 items-center gap-2 font-semibold"
               >
                 <span
                   className="size-2 shrink-0 rounded-full"
@@ -167,9 +167,9 @@ export function SourceLinks({
   const source =
     (pages.sourceOverrides as Record<string, string>)[question.id] ?? question.exam.split("#")[0];
   return (
-    <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-bold">
+    <div className="flex flex-wrap gap-x-5 gap-y-1 text-sm font-bold">
       <a
-        className="enem-source"
+        className="enem-source inline-flex min-h-11 items-center"
         href={firstPage ? `${source}#page=${firstPage}` : question.exam}
         target="_blank"
         rel="noreferrer"
@@ -179,7 +179,7 @@ export function SourceLinks({
       {verifiedPages?.slice(1).map((page) => (
         <a
           key={page}
-          className="enem-source"
+          className="enem-source inline-flex min-h-11 items-center"
           href={`${source}#page=${page}`}
           target="_blank"
           rel="noreferrer"
@@ -188,7 +188,12 @@ export function SourceLinks({
         </a>
       ))}
       {includeKey && (
-        <a className="enem-source" href={question.key} target="_blank" rel="noreferrer">
+        <a
+          className="enem-source inline-flex min-h-11 items-center"
+          href={question.key}
+          target="_blank"
+          rel="noreferrer"
+        >
           Ver gabarito do Inep ↗
         </a>
       )}
@@ -267,9 +272,11 @@ export function Solution({
             <h3 className="font-extrabold">Por que {letter(answerIndex)} está correta</h3>
             <p>{reasons[answerIndex]}</p>
           </div>
-          <details className="rounded-lg border p-3">
-            <summary className="cursor-pointer font-bold">Entenda as outras alternativas</summary>
-            <ul className="mt-2 space-y-2">
+          <details className="rounded-lg border px-3 py-1">
+            <summary className="min-h-11 cursor-pointer py-2.5 leading-6 font-bold">
+              Entenda as outras alternativas
+            </summary>
+            <ul className="mt-1 space-y-2 pb-2">
               {reasons.map(
                 (reason, index) =>
                   index !== answerIndex &&

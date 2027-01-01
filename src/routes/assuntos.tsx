@@ -98,9 +98,9 @@ function AssuntosHubPage() {
         className="mx-auto w-full max-w-5xl space-y-8 px-4 pb-16 pt-6 sm:px-6 sm:pt-10"
       >
         <nav aria-label="Navegação estrutural" className="text-sm text-[var(--enem-muted)]">
-          <ol className="flex flex-wrap items-center gap-2">
+          <ol className="flex flex-wrap items-center gap-x-2 gap-y-0">
             <li>
-              <Link to="/" className="enem-link font-semibold">
+              <Link to="/" className="enem-link inline-flex min-h-11 items-center font-semibold">
                 Focli
               </Link>
             </li>

@@ -549,7 +549,7 @@ function DailyLimitPaywall({
           </li>
           <li className="focli-fact-chip">
             <span className="size-1.5 rounded-full bg-[var(--apple-blue)]" aria-hidden />
-            Comentários disponíveis
+            Explicação passo a passo das questões
           </li>
         </ul>
         <div className="flex flex-wrap items-center gap-3 pt-1">
