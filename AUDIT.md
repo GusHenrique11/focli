@@ -1,7 +1,7 @@
 # AUDIT.md — Auditoria Visual, de Conversão e de "Cara de IA" do Focli
 
-> **Escopo:** Portão 1 (somente diagnóstico e planejamento — nenhum arquivo de código do site foi alterado).  
-> **Base auditada:** `https://github.com/GusHenrique11/focli` · `main` (`fb21cc5`, inclui redesign Apple HIG + Liquid Glass) · clone limpo em `C:\Users\gusta\focli-site-v2` na branch `feat/site-autoral`.  
+> **Escopo:** Portão 1 (somente diagnóstico e planejamento — nenhum arquivo de código do site foi alterado).\
+> **Base auditada:** `https://github.com/GusHenrique11/focli` · `main` (`fb21cc5`, inclui redesign Apple HIG + Liquid Glass) · clone limpo em `C:\Users\gusta\focli-site-v2` na branch `feat/site-autoral`.\
 > **Viewports auditados:** Desktop `1440×900` e Mobile `390×844`, modos **Claro** (`#F2F2F7`) e **Escuro** (`#000000`).
 
 ---

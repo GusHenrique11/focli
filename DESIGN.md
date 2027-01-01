@@ -1,7 +1,7 @@
 # DESIGN.md — Direção de Arte Autoral do Focli ("Da pilha ao foco")
 
-> **Status:** Portão 1 (Planejamento e Direção de Arte — nenhum arquivo de código do site alterado até aprovação).  
-> **Branch:** `feat/site-autoral` (a partir da `main` em `fb21cc5`) · **Workspace:** `C:\Users\gusta\focli-site-v2`  
+> **Status:** Portão 1 (Planejamento e Direção de Arte — nenhum arquivo de código do site alterado até aprovação).\
+> **Branch:** `feat/site-autoral` (a partir da `main` em `fb21cc5`) · **Workspace:** `C:\Users\gusta\focli-site-v2`\
 > **Referências de técnica (sem cópia visual):** `build-withjad` (técnicas de engenharia de craft) + filme *"Hoje, só 5."* (`hoje-so-5` / `hoje-so-5-cor` via `motion-studio`).
 
 ---
